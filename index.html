@@ -73,14 +73,14 @@
 }
 @media(prefers-reduced-motion:reduce){#official .gleam,.sparks{animation:none}}
 @media(forced-colors:active){#official .gleam{color:CanvasText;background:none}}
-</style><style>.hero p{text-wrap:balance;color:#fff3db}@media(max-width:540px){#home .intro p{font-size:clamp(16px,4.7vw,20px);line-height:1.28;padding-inline:10px}#home.hero:not(.still){height:calc(54vw + 154px)}}</style><style>.bonus{margin:8px 0}@media(min-width:1051px) and (max-width:1250px){nav{gap:12px;font-size:13px}.brand{font-size:16px}}</style></head><body>
+</style><style>.hero p{text-wrap:balance;color:#fff3db}@media(max-width:540px){#home .intro p{font-size:clamp(16px,4.7vw,20px);line-height:1.28;padding-inline:10px}#home.hero:not(.still){height:calc(54vw + 154px)}}</style><style>.bonus{margin:8px 0}@media(min-width:1051px) and (max-width:1250px){nav{gap:12px;font-size:13px}.brand{font-size:16px}}</style><script defer src="homepage.js"></script></head><body>
 <header><div class="bar">
 <a class="brand" href="#home"><span class="clan-emblem" aria-hidden="true"><img src="crest.png" alt=""></span>Northern Warriors</a>
 <nav id="links"><a href="#home">Home</a><a href="#events">Events</a><a href="#ranks">Ranks</a><a href="#raffle">Dragon Wheel</a><a href="prize-wheel.html">Prize Wheel</a><a href="#official">Hall of Fame</a></nav>
 <a class="btn gold" href="https://discord.gg/NorthernWarriors"><img alt="" src="discord.svg">Join Discord</a>
 <button id="menu" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">☰</button>
 </div></header>
-<main>
+<main><aside id="clanNews" hidden style="padding:14px 6%;background:#122336;color:#ffdb93;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #977446"></aside>
 <section class="hero still" id="home">
 <video muted loop playsinline preload="none" aria-hidden="true" src="warriors-hd.mp4?v=solid3"></video>
 <button class="motion" aria-label="Switch to still background">Ⅱ</button>
@@ -204,7 +204,7 @@ const r=await fetch('https://bokrrjnfwifpqvftllrk.supabase.co/rest/v1/rpc/nw_his
 hall();setInterval(()=>{if(!document.hidden)hall()},30000);window.addEventListener('focus',hall)
 </script>
 <section class="feature" id="join"><div class="wrap"><small>New, returning & veteran players</small><h2>Join Northern Warriors</h2><p>Join our Discord and introduce yourself with your RuneScape name, usual play times and what you enjoy doing. Ask for an in-game invite and arrange a world and meeting spot with a recruiter.</p><a class="btn gold" href="https://discord.gg/NorthernWarriors"><img src="discord.svg" alt="">Join Discord</a></div></section>
-</main><footer><span class="clan-emblem footer-logo" aria-hidden="true"><img src="crest.png" alt=""></span>Northern Warriors · RuneScape 3 fan community · Not affiliated with Jagex</footer>
+</main><footer><span class="clan-emblem footer-logo" aria-hidden="true"><img src="crest.png" alt=""></span>Northern Warriors · RuneScape 3 fan community · Not affiliated with Jagex · <a href="admin.html" style="color:#f3cd81">Leadership</a></footer>
 <dialog><form method="dialog"><button aria-label="Close">×</button></form><h3></h3><ol></ol><a class="btn gold" href="https://discord.gg/NorthernWarriors">Clan Discord ↗</a></dialog>
 <script>
 const motion=document.querySelector(".motion"),hero=motion.parentElement;

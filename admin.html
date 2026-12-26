@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://bokrrjnfwifpqvftllrk.supabase.co; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Clan Admin | Northern Warriors</title>
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=solid3"><link rel="stylesheet" href="crest.css"><link rel="stylesheet" href="rewards.css">
+<script defer src="rewards.js?v=admin1"></script><link rel="stylesheet" href="admin.css"><script defer src="homepage.js"></script><script defer src="admin.js"></script></head><body>
+<header><div class="bar"><a class="brand" href="index.html"><span class="clan-emblem" aria-hidden="true"><img src="crest.png" alt=""></span>Northern Warriors</a><div class="jump"><a target="_blank" rel="noopener" href="dragon-raffle.html">Dragon Wheel</a><a target="_blank" rel="noopener" href="prize-wheel.html">← Prize Wheel</a></div></div></header>
+<main><div class="label">Leadership only</div><h1>Clan Admin</h1>
+<div id="access" class="panel narrow"><h2>Leadership sign in</h2><p>Use your Northern Warriors raffle account.</p>
+<form id="login"><label>Email<input required id="email" type="email" autocomplete="username"></label><label>Password<input required type="password" id="password" autocomplete="current-password"></label><button class="btn gold">Sign in</button></form>
+<a href="reset.html">Forgot password?</a></div>
+<div class="panel manage" id="desk" hidden>
+<div class="row"><small id="user"></small><button id="logout">Sign out</button></div>
+<div id="tabs"><button data-id="overview">Overview</button><button data-id="editor">Homepage</button><button data-id="draws">Dragon Wheel</button><button data-id="ledger">Prize codes</button><button data-id="wins">Hall of Fame</button></div>
+<div id="statusSlot"></div>
+<div class="pane" id="overview">
+<div class="row"><h2>Clan overview</h2><button id="sync">Refresh all</button></div>
+<p id="updated"></p><div id="metrics"></div>
+<div class="rule"></div><h3>Prizes awaiting trade</h3><div id="queue"></div>
+<div class="rule"></div><h3>Quick links</h3><p class="row"><a href="index.html" target="_blank" rel="noopener">View site ↗</a><a target="_blank" rel="noopener" href="dragon-raffle.html" target="_blank" rel="noopener">Live draw ↗</a><a target="_blank" rel="noopener" href="prize-wheel.html" target="_blank" rel="noopener">Prize Wheel ↗</a><a href="reset.html" target="_blank" rel="noopener">Reset password ↗</a></p>
+<button id="backup">Download records (.json)</button><p class="fine">Includes player names, draw settings, winners, code references and homepage revisions. Store privately.</p></div>
+<div class="pane" id="editor" hidden><h2>Homepage editor</h2><p>Publishing updates the public site on its next load. Clear the announcement to hide it.</p>
+<div class="row"><select id="versions" aria-label="Homepage revision"></select><button id="restore">Load as draft</button></div>
+<form id="publish"><div id="fields"></div><button class="btn gold">Publish homepage</button></form></div>
+<div class="pane" id="draws" hidden><div class="row"><h2>Dragon Wheel</h2><a target="_blank" rel="noopener" href="dragon-raffle.html" target="_blank" rel="noopener">Watch live ↗</a></div>
+<form id="settings"><div class="row"><label>Draw date<input id="day" type="date" required></label><label>Prize in GP<input id="gp" type="number" min="1" max="9007199254740991" required></label></div>
+<label>Players and tickets<textarea id="roster" rows="9" required maxlength="170000"></textarea></label>
+<p class="fine">One name per line. Use Owen | 3 for three tickets. Up to 2,000 tickets.</p><p id="total"></p>
+<label><input type="checkbox" id="safe"> Practice mode locks official draws</label>
+<button class="btn gold">Save draw settings</button></form>
+<div class="rule"></div><p id="reason"></p><button id="live">Start official draw</button></div>
+<div class="pane" id="wins" hidden><h2>Hall of Fame</h2><label>Find a winner or date<input type="search" id="find"></label><div id="results"></div></div>
+<div class="pane" id="ledger" hidden><h2>Issue a code</h2>
+
+<p>Use the recipient’s in-game name. Only trade the prize to that player. Each free code can award up to 50M GP.</p>
+<form id="issue" class="row"><label>RuneScape name<input id="name" required maxlength="12" autocomplete="off" placeholder="Player name"></label><button class="btn gold">Generate code</button></form>
+<section id="issued" hidden><small id="assigned"></small><div class="row"><input readonly id="secret" aria-label="New prize code"><button id="copy">Copy code</button></div><p class="fine">Send privately. This code is only shown here. If lost, revoke it before issuing a replacement.</p></section>
+<div class="rule"></div><div class="row"><h3>Code history</h3><button id="refresh">Refresh</button></div>
+<p class="fine">Match the reference and the player before trading. Mark delivered only after the trade is complete.</p>
+<select aria-label="Filter code history" id="filter"><option>All codes</option><option>Available</option><option>Awaiting trade</option><option>Delivered</option><option>Revoked</option></select>
+<div id="entries"></div></div></div><div id="feedback" role="status"></div>
+</main><footer><a href="index.html">Clan home</a> · <a target="_blank" rel="noopener" href="prize-wheel.html">Prize Wheel</a> · <a href="reset.html">Reset password</a></footer></body></html>

@@ -1,0 +1,10 @@
+const originalHome={"notice": "", "motto": "We are Warriors. We stand together. We rise together.", "bossTitle": "Boss Encounters", "boss": "Learn a new fight or bring your experience to a team of clanmates.", "skillTitle": "Skill of the Week", "skill": "Pick a personal XP goal and train alongside the clan in the featured skill.", "citadelTitle": "Citadel Draw", "citadel": "Gather resources at the Citadel and work toward a place on the Dragon Wheel.", "rank": "Leadership looks at participation, Citadel contributions, recruitment and the help you give other players.", "raffle": "Watch the official Citadel draw live with your clanmates. Leadership starts the draw. You can also try a private practice spin without affecting the Hall of Fame.", "join": "Join our Discord and introduce yourself with your RuneScape name, usual play times and what you enjoy doing. Ask for an in-game invite and arrange a world and meeting spot with a recruiter.", "discord": "NorthernWarriors"};
+const homeSelectors={"motto": ".intro p", "bossTitle": "#events article:nth-child(1) h3", "boss": "#events article:nth-child(1) p", "skillTitle": "#events article:nth-child(2) h3", "skill": "#events article:nth-child(2) p", "citadelTitle": "#events article:nth-child(3) h3", "citadel": "#events article:nth-child(3) p", "rank": "#ranks p", "raffle": "#raffle p", "join": "#join p"};
+if(document.getElementById('clanNews')){
+ fetch('https://bokrrjnfwifpqvftllrk.supabase.co/rest/v1/rpc/nw_home',{method:'POST',headers:{apikey:'sb_publishable_9P5f1MAWkna_KY9SnVc5kw_dVWOhEOt','Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(({content:c})=>{
+ if(!c)return;
+ for(const [key,selector] of Object.entries(homeSelectors))if(c[key])document.querySelector(selector).textContent=c[key];
+ if(c.notice){const box=document.getElementById('clanNews');box.textContent=c.notice;box.hidden=false}
+ if(/^[a-zA-Z0-9_-]{1,100}$/.test(c.discord||''))document.querySelectorAll('a[href^="https://discord.gg/"]').forEach(a=>a.href='https://discord.gg/'+c.discord);
+ }).catch(()=>{});
+}

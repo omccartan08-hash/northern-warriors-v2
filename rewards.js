@@ -17,7 +17,7 @@ async function post(path,data){
   if(path.includes('nw_redeem') && response.status===400) throw Error('Invalid or revoked code. Check with leadership.');
   if(path.includes('token?')) throw Error('Sign-in failed. Check your email and password.');
   if([401,403].includes(response.status)) throw Error('Sign in with an authorized leadership account.');
-  throw Error($('disc')?'Could not confirm the result. Retry with the same code.':'Request failed. Refresh the history before trying again.');
+  if($('tabs')&&response.status===400){const err=await response.json();throw Error(err.code==='P0001'?err.message:'Check your entries and try again.')}throw Error($('disc')?'Could not confirm the result. Retry with the same code.':'Request failed. Refresh the history before trying again.');
  }
  return response.status===204?null:response.json();
 }
@@ -29,7 +29,7 @@ function handle(id,event,fn){
   const btn=e.currentTarget.querySelector('button')||e.currentTarget;
   btn.disabled=true;
   try{await fn()}catch(error){say(error.name==='Error'?error.message:$('disc')?'Connection interrupted. Retry with the same code.':'Connection interrupted. Check the history before retrying.')}
-  finally{busy=false;btn.disabled=false}
+  finally{busy=false;btn.disabled=false;if($('tabs')&&token)drawState()}
  });
 }
 function wheel(){
@@ -95,7 +95,7 @@ function clearSecret(){
  $('secret').value='';$('issued').hidden=true;$('assigned').textContent='';
 }
 function lock(){
- token='';rows=[];clearSecret();$('entries').replaceChildren();$('desk').hidden=true;$('access').hidden=false;
+ if($('tabs')&&token)resetPanel();token='';rows=[];clearSecret();$('entries').replaceChildren();$('desk').hidden=true;$('access').hidden=false;
  $('login').reset();$('issue').reset();$('access').append($('feedback'));say('');
 }
 function render(){
@@ -122,15 +122,15 @@ function render(){
  }
  if(!$('entries').children.length)add($('entries'),'p','No matching codes.');
 }
-async function refresh(){rows=await codes();render()}
+async function refresh(){rows=await codes();render();if($('tabs'))metrics()}
 function admin(){
  lock();
  handle('login','submit',async()=>{
   const credentials={email:$('email').value.trim(),password:$('password').value};
   $('password').value='';
   token=(await post('auth/v1/token?grant_type=password',credentials)).access_token;
-  try{await refresh()}catch(e){lock();throw e}
-  $('access').hidden=true;$('desk').hidden=false;$('issue').after($('feedback'));
+  try{await refresh();if($('tabs'))await loadPanel()}catch(e){lock();throw e}
+  $('access').hidden=true;$('desk').hidden=false;if($('tabs'))$('statusSlot').append($('feedback'));else $('issue').after($('feedback'));
  });
  handle('issue','submit',async()=>{
   const name=$('name').value.trim();

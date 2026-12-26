@@ -1,0 +1,18 @@
+main{padding-top:32px;background-position:center top;background-size:100% auto;background-repeat:no-repeat;background-color:#07101b}
+h1{font-size:clamp(32px,4vw,54px)}
+.manage{width:min(100%,980px)}
+#tabs,#metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0 30px}
+#metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+#desk button:not(.btn),textarea{background:#091421;border:1px solid #435167;border-radius:5px;padding:10px 14px;color:#ffe1a8;font:inherit;cursor:pointer}
+#desk button:hover:not(:disabled),#tabs button[aria-pressed=true]{background:#473621;border-color:#efbf6a}
+#metrics button{text-align:left;background:linear-gradient(125deg,#18354a,#09131e)!important}
+#metrics strong{display:block;font: bold clamp(18px,2vw,26px) Georgia;color:#fff1d1;margin:10px 0}
+#desk textarea{display:block;width:100%;resize:vertical;min-height:85px;color:white;font:16px/1.5 system-ui;cursor:text;margin:7px 0 18px}
+#desk label{display:block;flex:1;min-width:0}
+#safe{width:auto}
+#desk .row{flex-wrap:wrap}
+#user{overflow-wrap:anywhere;max-width:100%;letter-spacing:1px}
+#feedback:not(:empty){position:fixed;bottom:10px;left:5%;right:5%;z-index:9;box-shadow:0 4px 22px black;pointer-events:none}
+#versions{max-width:100%;margin:12px 0}
+#desk #live:disabled{cursor:not-allowed}
+@media(max-width:780px){#tabs{grid-template-columns:repeat(2,1fr)}#tabs button:last-child{grid-column:span 2}#settings .row{display:block}#desk button:not(.btn){font-size:14px;padding:10px 6px}#metrics{grid-template-columns:1fr}.entry{grid-template-columns:1fr 1fr auto;gap:6px}}
