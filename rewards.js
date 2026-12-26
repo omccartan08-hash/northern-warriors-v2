@@ -35,6 +35,7 @@ function handle(id,event,fn){
 function wheel(){
  const prizes=[['50M coins',1,'50M','Coins'],['1,000 sharks',25,'1,000','Sharks'],['500 magic logs',20,'500','Magic logs'],['5M coins',6,'5M','Coins'],['500 rocktails',20,'500','Rocktails'],['100 prayer potions (4)',15,'100','Prayer (4)'],['10M coins',3,'10M','Coins'],['1,000 soul runes',10,'1,000','Soul runes']];
  const disc=$('disc'),ctx=disc.getContext('2d'),step=Math.PI/4;
+ disc.insertAdjacentHTML('afterend','<div class="gems" aria-hidden="true"><i class="dragon-eye"></i><i style="left:32.316%;top:10.268%;width:4.134%;background-size:2322.222%;background-position:30.750% 6.750%;animation-delay:0.0s"></i><i style="left:67.378%;top:10.268%;width:4.134%;background-size:2322.222%;background-position:68.917% 6.750%;animation-delay:-0.4s"></i><i style="left:89.732%;top:34.306%;width:3.981%;background-size:2411.538%;background-position:93.178% 32.945%;animation-delay:-0.8s"></i><i style="left:89.426%;top:66.689%;width:4.134%;background-size:2322.222%;background-position:92.917% 68.167%;animation-delay:-1.2000000000000002s"></i><i style="left:72.507%;top:85.751%;width:4.134%;background-size:2322.222%;background-position:74.500% 88.917%;animation-delay:-1.6s"></i><i style="left:26.880%;top:86.440%;width:3.981%;background-size:2411.538%;background-position:24.875% 89.601%;animation-delay:-2.0s"></i><i style="left:10.115%;top:64.852%;width:3.828%;background-size:2508.000%;background-position:6.728% 66.113%;animation-delay:-2.4000000000000004s"></i><i style="left:10.191%;top:34.383%;width:3.981%;background-size:2411.538%;background-position:6.739% 33.028%;animation-delay:-2.8000000000000003s"></i></div>');
  ctx.translate(480,480);
  prizes.forEach(([name,chance,amount,item],i)=>{
   ctx.save();ctx.rotate(step*i);
@@ -64,7 +65,21 @@ function wheel(){
    say(r.previous?'Retrieving your prize…':'Spinning…');
    const turn=n=>'rotate('+n+'deg)';
    if(!r.previous&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    await disc.animate([{transform:turn(angle)},{transform:turn(end)}],{duration:5200,easing:'cubic-bezier(.12,.58,.14,1)'}).finished;
+   {
+    const lights=disc.parentElement.getAnimations({subtree:true}).filter(a=>a.animationName==='prism');
+    const spin=disc.animate([{transform:turn(angle)},{transform:turn(end)}],{duration:5200,easing:'cubic-bezier(.12,.58,.14,1)'});
+    let frame;
+    function shimmer(){
+     const t=Math.min(1,spin.currentTime/5200);
+     for(const light of lights)light.updatePlaybackRate(1+3.4*(1-t)**3);
+     frame=requestAnimationFrame(shimmer);
+    }
+    shimmer();
+    try{await spin.finished}finally{
+     cancelAnimationFrame(frame);
+     for(const light of lights)light.updatePlaybackRate(1);
+    }
+   }
    angle=end%360;disc.style.transform=turn(angle);
    say('');$('code').value='';
    $('resultType').textContent=r.previous?'Previously recorded prize':'You won';

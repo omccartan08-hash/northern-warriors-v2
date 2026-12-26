@@ -43,3 +43,9 @@ button:disabled{opacity:.6;cursor:wait}
 @media(max-width:1000px){.arena{flex-direction:column;gap:26px}.relic,.panel{width:min(100%,550px)}.manage{width:min(100%,750px)}.jump a:first-child{display:none}}
 @media(max-width:560px){main{padding-top:26px}.jump a:last-child{padding:5px;font-size:12px}.brand{font-size:13px}.bar{gap:5px}.panel{padding:18px}.entry{grid-template-columns:1fr 1fr}.entry button{grid-column:span 2}.row{gap:10px}#issue{display:block}#issue button{width:100%;margin:0}#odds{gap:7px 12px}#odds div{font-size:12px}.label{font-size:10px}#issued .row{display:block}}
 .entry{overflow-wrap:anywhere}input{width:100%}.label{text-align:center}
+.gems{position:absolute;inset:-2.083333%;pointer-events:none}
+.gems i{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background-image:url(forge.png);box-shadow:0 0 .7em #ce49ff,inset 0 0 .25em #fcbdff}
+.gems i,.needle:after{animation:prism 3.2s linear infinite}
+@media(prefers-reduced-motion:reduce){.gems i,.needle:after{animation-play-state:paused}}
+.gems .dragon-eye{left:55.2%;top:44.35%;width:1.65%;aspect-ratio:1.65;rotate:24deg;transform:none;translate:-50% -50%;background:radial-gradient(ellipse,#fff 5%,#f295ff 24%,#b000ea 52%,#41034c 90%);box-shadow:0 0 4px #ed65ff,0 0 9px #ac00ee}
+.gems .dragon-eye{left:55%;top:44.58%}
