@@ -16,3 +16,11 @@ h1{font-size:clamp(32px,4vw,54px)}
 #versions{max-width:100%;margin:12px 0}
 #desk #live:disabled{cursor:not-allowed}
 @media(max-width:780px){#tabs{grid-template-columns:repeat(2,1fr)}#tabs button:last-child{grid-column:span 2}#settings .row{display:block}#desk button:not(.btn){font-size:14px;padding:10px 6px}#metrics{grid-template-columns:1fr}.entry{grid-template-columns:1fr 1fr auto;gap:6px}}
+#tabs{grid-template-columns:repeat(6,1fr)}
+.oddsRow{display:grid;grid-template-columns:24px minmax(0,1fr) 114px;gap:12px;align-items:center;color:#eed19e}
+.oddsRow input:not([type=checkbox]){margin:5px 0;min-width:0}
+#sum{color:#91e5e4;font-weight:bold}
+#prizeForm .row{margin:20px 0}
+#saveOdds:disabled{cursor:not-allowed}
+@media(max-width:960px){#tabs{grid-template-columns:repeat(3,1fr)}#tabs button:last-child{grid-column:auto}}
+@media(max-width:580px){#tabs{grid-template-columns:repeat(2,1fr)}.oddsRow{grid-template-columns:14px minmax(0,1fr) 82px;gap:6px;font-size:13px}.oddsRow input:not([type=checkbox]){padding:10px 5px}}

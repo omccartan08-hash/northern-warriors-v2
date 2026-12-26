@@ -14,7 +14,7 @@ async function post(path,data){
  const response=await fetch('https://bokrrjnfwifpqvftllrk.supabase.co/'+path,{method:'POST',headers,body:JSON.stringify(data),signal:AbortSignal.timeout(18000)});
  if(!response.ok){
   if(token && [401,403].includes(response.status)) lock();
-  if(path.includes('nw_redeem') && response.status===400) throw Error('Invalid or revoked code. Check with leadership.');
+  if(path.includes('nw_spin') && response.status===400) throw Error('Invalid or revoked code. Check with leadership.');
   if(path.includes('token?')) throw Error('Sign-in failed. Check your email and password.');
   if([401,403].includes(response.status)) throw Error('Sign in with an authorized leadership account.');
   if($('tabs')&&response.status===400){const err=await response.json();throw Error(err.code==='P0001'?err.message:'Check your entries and try again.')}throw Error($('disc')?'Could not confirm the result. Retry with the same code.':'Request failed. Refresh the history before trying again.');
@@ -33,11 +33,20 @@ function handle(id,event,fn){
  });
 }
 function wheel(){
- const prizes=[['50M coins',1,'50M','Coins'],['1,000 sharks',25,'1,000','Sharks'],['500 magic logs',20,'500','Magic logs'],['5M coins',6,'5M','Coins'],['500 rocktails',20,'500','Rocktails'],['100 prayer potions (4)',15,'100','Prayer (4)'],['10M coins',3,'10M','Coins'],['1,000 soul runes',10,'1,000','Soul runes']];
+ let prizes=[],version;
  const disc=$('disc'),ctx=disc.getContext('2d'),step=Math.PI/4;
  disc.insertAdjacentHTML('afterend','<div class="gems" aria-hidden="true"><i class="dragon-eye"></i><i style="left:32.316%;top:10.268%;width:4.134%;background-size:2322.222%;background-position:30.750% 6.750%;animation-delay:0.0s"></i><i style="left:67.378%;top:10.268%;width:4.134%;background-size:2322.222%;background-position:68.917% 6.750%;animation-delay:-0.4s"></i><i style="left:89.732%;top:34.306%;width:3.981%;background-size:2411.538%;background-position:93.178% 32.945%;animation-delay:-0.8s"></i><i style="left:89.426%;top:66.689%;width:4.134%;background-size:2322.222%;background-position:92.917% 68.167%;animation-delay:-1.2000000000000002s"></i><i style="left:72.507%;top:85.751%;width:4.134%;background-size:2322.222%;background-position:74.500% 88.917%;animation-delay:-1.6s"></i><i style="left:26.880%;top:86.440%;width:3.981%;background-size:2411.538%;background-position:24.875% 89.601%;animation-delay:-2.0s"></i><i style="left:10.115%;top:64.852%;width:3.828%;background-size:2508.000%;background-position:6.728% 66.113%;animation-delay:-2.4000000000000004s"></i><i style="left:10.191%;top:34.383%;width:3.981%;background-size:2411.538%;background-position:6.739% 33.028%;animation-delay:-2.8000000000000003s"></i></div>');
  ctx.translate(480,480);
- prizes.forEach(([name,chance,amount,item],i)=>{
+ function paint(){
+ ctx.clearRect(-480,-480,960,960);$('odds').replaceChildren();
+ prizes.forEach(([name,chance],i)=>{
+  const words=name.split(' ');
+  let amount=words.shift(),item=words.join(' ');
+  if(!item&&amount.length>11){item=amount.slice(Math.ceil(amount.length/2));amount=amount.slice(0,Math.ceil(amount.length/2))}
+  if(item.length>13){
+   const mid=name.lastIndexOf(' ',Math.ceil(name.length/2));
+   if(mid>0){amount=name.slice(0,mid);item=name.slice(mid+1)}
+  }
   ctx.save();ctx.rotate(step*i);
   const a=-Math.PI/2-step/2,b=a+step;
   ctx.beginPath();ctx.arc(0,0,365,a,b);ctx.arc(0,0,155,b,a,true);ctx.closePath();
@@ -45,13 +54,21 @@ function wheel(){
   g.addColorStop(0,'#090f1c');g.addColorStop(.55,!i?'#a85515':i%2?'#12646b':'#283965');g.addColorStop(1,!i?'#502012':'#091529');
   ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#e2ac5e';ctx.lineWidth=4;ctx.stroke();
   ctx.shadowColor='#030509';ctx.shadowBlur=5;ctx.shadowOffsetY=3;ctx.textAlign='center';
-  ctx.fillStyle='#ffe4a1';ctx.font='bold 46px Georgia';ctx.fillText(amount,0,-269,168);
+  ctx.fillStyle='#ffe4a1';ctx.font='bold 46px Georgia';ctx.fillText(amount,0,item?-269:-249,168);
   ctx.font='bold 30px Georgia';ctx.fillStyle='#fff8e4';ctx.fillText(item,0,-229,164);
   ctx.fillStyle='#edbc63';ctx.font='22px serif';ctx.fillText('◆',0,-185);
   ctx.restore();
  });
  for(const [name,n] of [...prizes].sort((a,b)=>b[1]-a[1]))add(add($('odds'),'div',name),'b',n+'%');
+ }
  let angle=0;
+ async function loadOdds(){
+  const config=await post('rest/v1/rpc/nw_prizes',{});
+  prizes=config.items;version=config.version;paint();
+ }
+ $('spin').disabled=true;
+ loadOdds().catch(()=>say('Unable to load prizes. Refresh this page to retry.')).finally(()=>{$('spin').disabled=!version});
+
  handle('redeem','submit',async()=>{
   $('receipt').hidden=true;
   const code=$('code').value.replace(/[\s-]/g,'');
@@ -59,7 +76,11 @@ function wheel(){
   $('code').readOnly=true;
   try{
    say('Checking your code…');
-   const r=await post('rest/v1/rpc/nw_redeem',{spin_code:code});
+   const r=await post('rest/v1/rpc/nw_spin',{spin_code:code,expected:version});
+   if(r.changed){
+    await loadOdds();
+    return say('Prizes changed. Your code is unused. Review the new odds and spin again.');
+   }
    const i=prizes.findIndex(p=>p[0]===r.prize);
    const end=angle+1800+(360-i*45-angle%360)%360;
    say(r.previous?'Retrieving your prize…':'Spinning…');
@@ -80,7 +101,7 @@ function wheel(){
      for(const light of lights)light.updatePlaybackRate(1);
     }
    }
-   angle=end%360;disc.style.transform=turn(angle);
+   if(i>=0){angle=end%360;disc.style.transform=turn(angle)}
    say('');$('code').value='';
    $('resultType').textContent=r.previous?'Previously recorded prize':'You won';
    $('won').textContent=r.prize;
