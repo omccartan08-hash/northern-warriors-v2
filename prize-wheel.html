@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://bokrrjnfwifpqvftllrk.supabase.co; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prize Wheel | Northern Warriors</title>
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=solid3"><link rel="stylesheet" href="crest.css"><link rel="stylesheet" href="rewards.css">
+<script defer src="rewards.js"></script></head><body>
+<header><div class="bar"><a class="brand" href="index.html"><span class="clan-emblem" aria-hidden="true"><img src="crest.png" alt=""></span>Northern Warriors</a><div class="jump"><a href="dragon-raffle.html">Dragon Wheel</a><a href="prize-codes.html">Leadership</a></div></div></header>
+<main><div class="label">Northern Warriors</div><h1>Prize Wheel</h1>
+<div class="arena">
+<div class="relic" aria-hidden="true"><canvas id="disc" width="960" height="960"></canvas><div class="needle"></div></div>
+<div class="panel">
+<small>Clan rewards</small><h2>Redeem your code</h2>
+<p>Get a free code from clan leadership. Each code gives the named player one spin.</p>
+<form id="redeem"><label for="code">Prize code</label><input id="code" required maxlength="100" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste your code here"><button class="btn gold" id="spin">Spin the wheel</button></form>
+<div id="feedback" role="status"></div>
+<section id="receipt" hidden><small id="resultType"></small><h3 id="won"></h3><b id="person"></b><p id="claim"></p></section>
+<div class="rule"></div><h3>Prize chances</h3><div id="odds"></div><p class="fine">The odds listed here determine your result. Wheel sections are equal in size for readability. Leadership delivers prizes by trade in RS3.</p>
+</div></div>
+</main><footer><a href="index.html">Clan home</a> · <a href="prize-wheel.html">Prize Wheel</a> · <a href="prize-codes.html">Leadership</a></footer></body></html>

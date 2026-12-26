@@ -1,0 +1,138 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const say=text=>$('feedback').textContent=text;
+function add(parent,tag,text){
+ const el=document.createElement(tag);
+ el.textContent=text;
+ parent.append(el);
+ return el;
+}
+let token='',rows=[],busy=false;
+async function post(path,data){
+ const headers={apikey:'sb_publishable_9P5f1MAWkna_KY9SnVc5kw_dVWOhEOt','Content-Type':'application/json'};
+ if(token) headers.Authorization='Bearer '+token;
+ const response=await fetch('https://bokrrjnfwifpqvftllrk.supabase.co/'+path,{method:'POST',headers,body:JSON.stringify(data),signal:AbortSignal.timeout(18000)});
+ if(!response.ok){
+  if(token && [401,403].includes(response.status)) lock();
+  if(path.includes('nw_redeem') && response.status===400) throw Error('Invalid or revoked code. Check with leadership.');
+  if(path.includes('token?')) throw Error('Sign-in failed. Check your email and password.');
+  if([401,403].includes(response.status)) throw Error('Sign in with an authorized leadership account.');
+  throw Error($('disc')?'Could not confirm the result. Retry with the same code.':'Request failed. Refresh the history before trying again.');
+ }
+ return response.status===204?null:response.json();
+}
+function handle(id,event,fn){
+ $(id).addEventListener(event,async e=>{
+  e.preventDefault();
+  if(busy)return;
+  busy=true;say('');
+  const btn=e.currentTarget.querySelector('button')||e.currentTarget;
+  btn.disabled=true;
+  try{await fn()}catch(error){say(error.name==='Error'?error.message:$('disc')?'Connection interrupted. Retry with the same code.':'Connection interrupted. Check the history before retrying.')}
+  finally{busy=false;btn.disabled=false}
+ });
+}
+function wheel(){
+ const prizes=[['50M coins',1,'50M','Coins'],['1,000 sharks',25,'1,000','Sharks'],['500 magic logs',20,'500','Magic logs'],['5M coins',6,'5M','Coins'],['500 rocktails',20,'500','Rocktails'],['100 prayer potions (4)',15,'100','Prayer (4)'],['10M coins',3,'10M','Coins'],['1,000 soul runes',10,'1,000','Soul runes']];
+ const disc=$('disc'),ctx=disc.getContext('2d'),step=Math.PI/4;
+ ctx.translate(480,480);
+ prizes.forEach(([name,chance,amount,item],i)=>{
+  ctx.save();ctx.rotate(step*i);
+  const a=-Math.PI/2-step/2,b=a+step;
+  ctx.beginPath();ctx.arc(0,0,365,a,b);ctx.arc(0,0,155,b,a,true);ctx.closePath();
+  const g=ctx.createRadialGradient(0,0,155,0,0,365);
+  g.addColorStop(0,'#090f1c');g.addColorStop(.55,!i?'#a85515':i%2?'#12646b':'#283965');g.addColorStop(1,!i?'#502012':'#091529');
+  ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#e2ac5e';ctx.lineWidth=4;ctx.stroke();
+  ctx.shadowColor='#030509';ctx.shadowBlur=5;ctx.shadowOffsetY=3;ctx.textAlign='center';
+  ctx.fillStyle='#ffe4a1';ctx.font='bold 46px Georgia';ctx.fillText(amount,0,-269,168);
+  ctx.font='bold 30px Georgia';ctx.fillStyle='#fff8e4';ctx.fillText(item,0,-229,164);
+  ctx.fillStyle='#edbc63';ctx.font='22px serif';ctx.fillText('◆',0,-185);
+  ctx.restore();
+ });
+ for(const [name,n] of [...prizes].sort((a,b)=>b[1]-a[1]))add(add($('odds'),'div',name),'b',n+'%');
+ let angle=0;
+ handle('redeem','submit',async()=>{
+  $('receipt').hidden=true;
+  const code=$('code').value.replace(/[\s-]/g,'');
+  if(!/^[a-f0-9]{32}$/i.test(code))return say('Paste the full 32-character code from leadership.');
+  $('code').readOnly=true;
+  try{
+   say('Checking your code…');
+   const r=await post('rest/v1/rpc/nw_redeem',{spin_code:code});
+   const i=prizes.findIndex(p=>p[0]===r.prize);
+   const end=angle+1800+(360-i*45-angle%360)%360;
+   say(r.previous?'Retrieving your prize…':'Spinning…');
+   const turn=n=>'rotate('+n+'deg)';
+   if(!r.previous&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    await disc.animate([{transform:turn(angle)},{transform:turn(end)}],{duration:5200,easing:'cubic-bezier(.12,.58,.14,1)'}).finished;
+   angle=end%360;disc.style.transform=turn(angle);
+   say('');$('code').value='';
+   $('resultType').textContent=r.previous?'Previously recorded prize':'You won';
+   $('won').textContent=r.prize;
+   $('person').textContent=r.player+' · '+r.ref;
+   $('claim').textContent=r.paid?'Delivered in game.':'Save this reference and contact leadership to collect your prize on '+r.player+'.';
+   $('receipt').hidden=false;
+  }finally{$('code').readOnly=false}
+ });
+}
+const codes=(op='list',value='')=>post('rest/v1/rpc/nw_codes',{op,value});
+function clearSecret(){
+ $('secret').value='';$('issued').hidden=true;$('assigned').textContent='';
+}
+function lock(){
+ token='';rows=[];clearSecret();$('entries').replaceChildren();$('desk').hidden=true;$('access').hidden=false;
+ $('login').reset();$('issue').reset();$('access').append($('feedback'));say('');
+}
+function render(){
+ $('entries').replaceChildren();
+ for(const r of rows){
+  const state=r.revoked_at?'Revoked':r.paid_at?'Delivered':r.used_at?'Awaiting trade':'Available';
+  if($('filter').selectedIndex && $('filter').value!==state)continue;
+  const row=add($('entries'),'div','');row.className='entry';
+  const who=add(row,'div',r.player);
+  add(who,'span',r.ref);add(who,'span',new Date(r.issued).toLocaleString());
+  add(add(row,'div',r.prize||'—'),'span',state);
+  if(r.revoked_at||r.paid_at)continue;
+  const btn=add(row,'button',r.used_at?'Mark delivered':'Revoke');
+  btn.onclick=async()=>{
+   if(busy||!confirm((r.used_at?'Confirm delivery of '+r.prize+' to ':'Revoke the unused code for ')+r.player+' ('+r.ref+')?'))return;
+   busy=true;
+   try{
+    await codes(r.used_at?'paid':'revoke',r.ref);
+    if($('issued').dataset.ref===String(r.ref))clearSecret();
+    await refresh();
+   }catch{alert('Could not confirm the change. Refresh the history.')}
+   finally{busy=false}
+  };
+ }
+ if(!$('entries').children.length)add($('entries'),'p','No matching codes.');
+}
+async function refresh(){rows=await codes();render()}
+function admin(){
+ lock();
+ handle('login','submit',async()=>{
+  const credentials={email:$('email').value.trim(),password:$('password').value};
+  $('password').value='';
+  token=(await post('auth/v1/token?grant_type=password',credentials)).access_token;
+  try{await refresh()}catch(e){lock();throw e}
+  $('access').hidden=true;$('desk').hidden=false;$('issue').after($('feedback'));
+ });
+ handle('issue','submit',async()=>{
+  const name=$('name').value.trim();
+  if(!/^[a-zA-Z0-9 _-]{1,12}$/.test(name))return say('Enter a valid RuneScape name.');
+  if(!$('issued').hidden&&!confirm('Replace the displayed code? Copy it first if you still need it.'))return;
+  const r=await codes('issue',name);
+  $('issued').dataset.ref=r.ref;$('assigned').textContent=r.player+' · '+r.ref;
+  $('secret').value=r.code;$('issued').hidden=false;$('name').value='';
+  $('filter').selectedIndex=0;await refresh();
+ });
+ handle('copy','click',async()=>{
+  $('secret').select();
+  try{await navigator.clipboard.writeText($('secret').value);say('Code copied.')}catch{say('Press Ctrl+C to copy the selected code.')}
+ });
+ handle('logout','click',async()=>{const request=post('auth/v1/logout?scope=local',{});lock();await request});
+ handle('refresh','click',refresh);
+ $('filter').onchange=render;
+ window.addEventListener('pagehide',lock);
+}
+if($('disc'))wheel();else admin();
