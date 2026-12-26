@@ -54,11 +54,11 @@ nav.show{display:grid;text-align:center}.active:after{display:none}
 .grid,.split{grid-template-columns:1fr;gap:24px}article div{padding:22px}.wrap{padding:44px 0}h2{gap:10px;font-size:24px}h2:before,h2:after{width:28px}.split img{min-height:0}.feature .wrap{text-shadow:0 1px 4px black}.feature p{color:white}.feature{background-position:35% center}.btn{text-shadow:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .motion{position:absolute;right:3%;bottom:20px;width:36px;height:36px;border:1px solid #b19160;border-radius:50%;background:#080d19d9;font-size:14px}
-.hero:not(.still){height:47vw;background:linear-gradient(transparent 65%,#070d15ea),url(northern-warriors.gif) center 75%/cover;align-items:end;padding-bottom:3.6vw}
+.hero:not(.still){height:47vw;background:linear-gradient(transparent 65%,#070d15ea),url(northern-warriors.gif?v=solid3) center 75%/cover;align-items:end;padding-bottom:3.6vw}
 .hero:not(.still) :is(h1,.label){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
 .hero:not(.still) p{margin:0 0 1.25vw}
 @media(max-width:1050px){
-.hero:not(.still){height:calc(49vw + 110px);background:linear-gradient(transparent 42vw,#070d15 56vw),url(northern-warriors.gif) center top/100% auto no-repeat,#070d15;padding-bottom:30px}
+.hero:not(.still){height:calc(49vw + 110px);background:linear-gradient(transparent 42vw,#070d15 56vw),url(northern-warriors.gif?v=solid3) center top/100% auto no-repeat,#070d15;padding-bottom:30px}
 .hero:not(.still) p{margin-bottom:14px}
 }
 @media(max-width:760px){
