@@ -11,6 +11,68 @@
 #home.hd:before{content:'';z-index:-1;background:linear-gradient(transparent 65%,#070d15ea)}
 #home .motion{z-index:1}
 @media(max-width:1050px){#home.hd video{height:auto}#home.hd:before{background:linear-gradient(transparent 42vw,#070d15 56vw)}}
+</style><style>#official{padding-block:38px 62px;min-height:620px}
+#official h2{margin-bottom:24px}
+#official svg:not([width]){width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:#f1c372;flex:none}
+.treasury,.ledger{border:1px solid #886739;border-radius:9px;overflow:hidden;background:#0d1723;box-shadow:0 10px 28px #0004}
+.hoard{position:relative;isolation:isolate;text-align:left;padding:34px 5%;background:linear-gradient(90deg,#030913f5,#081320b5 35%,transparent 71%),url(hall-of-fame.webp) center 58%/cover;overflow:hidden}
+.hoard:before,.hoard:after{content:'';position:absolute;inset:9px auto auto 9px;width:36px;height:36px;border:solid #f1c67c;border-width:2px 0 0 2px}
+.hoard:after{inset:auto 9px 9px auto;transform:rotate(180deg)}
+.champ{position:relative;width:62%}
+.champ small,.purse,.record>div,.ledgerTop,.ledger h3{display:flex;gap:12px;align-items:center}
+.champ small{font-size:12px;letter-spacing:.26em}
+#heroWinner{font-size:clamp(32px,4.1vw,64px);margin:7px 0;line-height:1.25;filter:drop-shadow(0 3px 5px #000);color:#fce4b3}
+.purse{font:700 clamp(21px,1.9vw,28px) Georgia;color:#ffda85;margin:6px 0 10px}
+#heroDraw{color:#d8dde5;font-size:14px;letter-spacing:.035em}
+.sparks{position:absolute;right:15%;bottom:12%;width:3px;height:3px;border-radius:50%;box-shadow:2vw 0 3px 1px gold,9vw -30px 2px 1px orange,-11vw -40px 4px 1px gold,-18vw 3px 2px gold,-6vw -1px 2px orange,0 -65px 2px 1px #fffbc9,6vw -90px 2px gold;animation:embers 5s ease-in infinite}
+@keyframes embers{0%,100%{opacity:0}40%{opacity:1}100%{transform:translate(12px,-90px)}}
+#official .gleam{color:#ffe1a2;overflow-wrap:anywhere}
+@supports (background-clip:text){
+#official .gleam{background:linear-gradient(110deg,#e6bb74 31%,#ffedb6 43%,white 49%,#fffbd2 52%,#eabd75 65%);background-size:320% 100%;background-position:100% 50%;background-clip:text;color:transparent;animation:goldLight 5s ease-in-out infinite}
+#official #heroWinner{animation-duration:3.8s}
+}
+@keyframes goldLight{0%,12%{background-position:100% 50%}72%,100%{background-position:0 50%}}
+.record{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;background:linear-gradient(#152333,#0a131f);padding:18px 0;border-top:1px solid #95703c}
+.record>div{justify-content:center;text-align:left;gap:18px}
+.record>div+div{border-left:1px solid #80613899}
+.record b,.record small{display:block}
+.record b{font:700 clamp(17px,1.6vw,25px) Georgia;margin-top:4px}
+.record small,#official th{font:bold 10px/1.45 system-ui;letter-spacing:.14em;color:#adbace;text-transform:uppercase}
+.ledgers{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;align-items:start}
+.ledger{border-color:#554833}
+.ledgerTop{justify-content:space-between;padding:18px 22px;background:linear-gradient(115deg,#1c2c3e,#101a26);border-bottom:1px solid #59452a}
+.ledger h3{font-size:clamp(17px,1.5vw,22px);margin:0}
+.ledger select{font:500 13px system-ui;color:#eee0c8;background:#0b141f;border:1px solid #6d593a;border-radius:5px;padding:7px}
+.ledger table{width:100%;border-collapse:collapse;text-align:left;font:15px system-ui;font-variant-numeric:tabular-nums}
+.ledger th,.ledger td{padding:12px 9px;height:54px;border-bottom:1px solid #ffffff12}
+.ledger th{background:#080f19;height:38px}
+.ledger td:first-child,.ledger th:first-child{padding-left:22px;color:#c6d2e1}
+.ledger td:last-child,.ledger th:last-child{text-align:right;padding-right:22px}
+.ledger td:last-child{font-weight:600}
+.ledger td:nth-child(2){font:bold 17px Georgia}
+.ledger:first-child :is(td,th):is(:first-child,:nth-child(3)){text-align:center;width:12%}
+.ledger tr:hover td{background:#dfae5810}
+.medal{display:inline-grid;place-items:center;height:28px;min-width:28px;font:700 16px Georgia}
+.medal:is(.place1,.place2,.place3){border-radius:50%;border:2px solid #ffe592;color:#46250d;background:linear-gradient(135deg,#fff4b5,#cf8b20);box-shadow:inset 0 0 0 2px #94540d99,0 2px 7px #0008}
+.place2{filter:grayscale(1)}.place3{filter:hue-rotate(-22deg) brightness(.82)}
+.pager{display:flex;justify-content:space-evenly;align-items:center;font-size:13px}
+.pager button:disabled{opacity:.35;cursor:default}
+@media(max-width:1000px){.ledgers{grid-template-columns:1fr}.record>div{gap:8px}.record small{letter-spacing:.07em}}
+@media(max-width:700px){
+#official{padding-top:28px}
+.hoard{padding:95px 20px 21px;background:linear-gradient(0deg,#040b16 3%,#040b16de 36%,transparent 85%),url(hall-of-fame.webp) 78% center/cover}
+.champ{width:auto}.record{grid-template-columns:.7fr 1.2fr 1.2fr;padding:14px 0}
+.record>div{flex-direction:column;text-align:center;gap:5px}
+.record b{font-size:clamp(11px,3.35vw,17px)}
+.record small,#official th{font-size:9px;letter-spacing:.045em}
+#official .record svg{width:21px;height:21px}
+.ledgerTop{padding:14px 11px;gap:4px}.ledger h3{gap:6px;font-size:16px}.ledger select{font-size:12px;padding:6px 3px}
+.ledger table{font-size:12px}.ledger td:nth-child(2){font-size:14px}
+.ledger :is(td,th){padding:9px 4px}.ledger :is(td,th):first-child{padding-left:8px}.ledger :is(td,th):last-child{padding-right:8px}
+.medal{height:24px;min-width:24px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#official .gleam,.sparks{animation:none}}
+@media(forced-colors:active){#official .gleam{color:CanvasText;background:none}}
 </style></head><body>
 <header><div class="bar">
 <a class="brand" href="#home"><span class="clan-emblem" aria-hidden="true"><img src="crest.png" alt=""></span>Northern Warriors</a>
@@ -43,12 +105,105 @@
 <details><summary>Helping the clan grow</summary>Bring a friend to an event, teach a boss mechanic or help a returning player set up their action bars. Share your contributions with leadership in Discord.</details>
 <details><summary>Senior promotions</summary>Leadership reviews senior ranks individually. Ask in Discord for the current requirements and what to work on next.</details></div></section>
 <section class="feature" id="raffle"><div class="wrap"><small>Live clan raffle</small><h2>The Dragon Wheel</h2><p>Watch the official Citadel draw live with your clanmates. Leadership starts the draw. You can also try a private practice spin without affecting the Hall of Fame.</p><a class="btn gold" href="dragon-raffle.html">Open Dragon Wheel →</a></div></section>
-<section class="wrap" id="official"><h2>Hall of Fame</h2>
-<p id="hallStatus" role="status">Loading official history…</p><div id="hall"></div></section><script type="module">
-const el=id=>document.getElementById(id), msg=t=>el('adminStatus').textContent=t, gp=n=>Number(n).toLocaleString('en-US')+' GP';
-async function hall(){const r=await fetch('https://bokrrjnfwifpqvftllrk.supabase.co/rest/v1/rpc/nw_history',{method:'POST',headers:{apikey:'sb_publishable_9P5f1MAWkna_KY9SnVc5kw_dVWOhEOt','Content-Type':'application/json'},body:'{}'});if(!r.ok)throw Error();const data=await r.json();el('hallStatus').textContent=data.length+' completed draws · '+gp(data.reduce((s,r)=>s+Number(r.prize),0))+' awarded';const root=el('hall');root.replaceChildren();const add=(t,tag='p')=>{const p=document.createElement(tag);p.textContent=t;root.append(p)};if(!data.length){add('The first official winner will appear here.');return}if(data.length)add('Latest winner: '+data[0].winner+' — '+gp(data[0].prize),'h3');add('Winner history','h3');const counts=new Map();for(const r of data){add(r.draw_date+' · '+r.winner+' · '+gp(r.prize));counts.set(r.winner,(counts.get(r.winner)||0)+1)}add('Champions leaderboard','h3');for(const [n,c] of [...counts].sort((a,b)=>b[1]-a[1]))add(n+' — '+c+' win(s)')}
-setInterval(()=>{if(!document.hidden)hall().catch(()=>{})},30000);hall().catch(()=>el('hallStatus').textContent='History unavailable. Please try again later.');
-</script><section class="feature" id="join"><div class="wrap"><small>New, returning & veteran players</small><h2>Join Northern Warriors</h2><p>Join our Discord and introduce yourself with your RuneScape name, usual play times and what you enjoy doing. Ask for an in-game invite and arrange a world and meeting spot with a recruiter.</p><a class="btn gold" href="https://discord.gg/NorthernWarriors"><img src="discord.svg" alt="">Join Discord</a></div></section>
+<section id="official" class="wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="crown" viewBox="0 0 32 32"><path d="M5 23 2 9l8 6 6-11 6 11 8-6-3 14Z M6 27h20"/><path d="m16 14 2 3-2 3-2-3Z" fill="currentColor"/></symbol>
+<symbol id="trophy" viewBox="0 0 32 32"><path d="M8 4h16v6q0 10-8 11-8-1-8-11zM8 7H3q0 10 8 10M24 7h5q0 10-8 10M16 21v5m-6 2h12"/></symbol>
+<symbol id="coins" viewBox="0 0 32 32"><ellipse cx="11" cy="15" rx="9" ry="4"/><path d="M2 15v10c0 5 18 5 18 0V15M2 20c0 5 18 5 18 0M12 11V6m17 0v15q0 4-9 4m9-14q0 4-10 4m10 1q0 4-9 4"/><ellipse cx="20.5" cy="6" rx="8.5" ry="3.5"/></symbol>
+<symbol id="scroll" viewBox="0 0 32 32"><path d="M7 5h19q4 0 4 6h-6M7 5q-4 0-4 4v14h18q0 5 4 5H8q-5 0-5-5M26 5q-2 0-2 4v14q0 5 3 5t3-5h-6M8 11h11M8 16h8"/></symbol>
+<symbol id="gem" viewBox="0 0 32 32"><path d="m2 12 7-8h14l7 8-14 16Zm0 0h28M9 4l7 24 7-24M10 12l6-8 6 8"/></symbol>
+</defs></svg>
+<h2>Hall of Fame</h2>
+<p id="hallStatus" role="status">Loading official results…</p>
+<div id="honors" hidden>
+<div class="treasury">
+<div class="hoard">
+<div class="sparks" aria-hidden="true"></div>
+<div class="champ"><small><svg><use href="#crown"/></svg>Latest winner</small>
+<h3 class="gleam" id="heroWinner"></h3>
+<div class="purse"><svg><use href="#coins"/></svg><strong id="heroPrize"></strong></div>
+<div id="heroDraw"></div></div>
+</div>
+<div class="record">
+<div><svg><use href="#trophy"/></svg><div><small>Official draws</small><b id="draws"></b></div></div>
+<div><svg><use href="#coins"/></svg><div><small>Total awarded</small><b id="grand"></b></div></div>
+<div><svg><use href="#gem"/></svg><div><small>Largest prize</small><b id="big"></b></div></div>
+</div></div>
+<div class="ledgers">
+<div class="ledger"><div class="ledgerTop"><h3><svg><use href="#trophy"/></svg>Champions</h3><select aria-label="Rank champions by" id="ranking"><option value="wins">Most wins</option><option value="money">Most GP</option></select></div>
+<table><thead><tr><th>Rank</th><th>Warrior</th><th>Wins</th><th>Total GP</th></tr></thead><tbody id="leaders"></tbody></table><div id="leadersPages"></div></div>
+<div class="ledger"><div class="ledgerTop"><h3><svg><use href="#scroll"/></svg>Draw History</h3><select aria-label="Order draw history" id="order"><option value="latest">Newest first</option><option value="oldest">Oldest first</option><option value="prize">Highest GP</option></select></div>
+<table><thead><tr><th>Draw date</th><th>Winner</th><th>Prize GP</th></tr></thead><tbody id="drawLog"></tbody></table><div id="drawLogPages"></div></div>
+</div></div>
+</section>
+<script type="module">
+const el=id=>document.getElementById(id),num=n=>Number(n).toLocaleString('en-US'),gp=n=>num(n)+' GP',date=(d,month='short')=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month,year:'numeric',timeZone:'UTC'});
+let rows=[],previous='',busy=false;
+const pages={leaders:0,drawLog:0};
+function table(id,entries){
+ const root=el(id),pager=el(id+'Pages'),max=Math.ceil(entries.length/6);
+ const page=pages[id]=Math.min(pages[id],max-1);
+ root.replaceChildren();pager.replaceChildren();
+ entries.slice(page*6,page*6+6).forEach((cells,i)=>{
+ const tr=root.insertRow();
+ cells.forEach((v,j)=>{
+ const cell=tr.insertCell(),span=document.createElement('span');cell.append(span);span.textContent=v;
+ if(j===1){span.className='gleam';span.style.animationDelay=-(i*.72+(id==='leaders'?0:2))+'s'}
+ if(!j&&id==='leaders'){span.className='medal place'+v;span.setAttribute('aria-label','Rank '+v)}
+ })
+ });
+ if(max>1){
+ pager.className='pager';
+ for(const delta of [-1,0,1]){
+ const item=document.createElement(delta?'button':'span');
+ item.textContent=delta?(delta<0?'Previous':'Next'):(page+1)+' / '+max;
+ if(delta){item.disabled=page+delta<0||page+delta>=max;item.onclick=()=>{pages[id]+=delta;table(id,entries)}}
+ pager.append(item)
+ }}
+}
+function standings(){
+ const people=new Map(),key=el('ranking').value;
+ for(const r of rows){
+ const k=r.winner.trim().toLowerCase(),p=people.get(k)||{name:r.winner,wins:0,money:0};
+ p.wins++;p.money+=Number(r.prize);people.set(k,p)
+ }
+ let rank=0,last;
+ table('leaders',[...people.values()].sort((a,b)=>b[key]-a[key]||b.money-a.money||b.wins-a.wins||a.name.localeCompare(b.name)).map((p,i)=>{
+ if(p[key]!==last)rank=i+1;last=p[key];return [rank,p.name,p.wins,num(p.money)]
+ }))
+}
+function historyList(){
+ const order=el('order').value,log=rows.slice();
+ if(order==='oldest')log.reverse();
+ if(order==='prize')log.sort((a,b)=>b.prize-a.prize);
+ table('drawLog',log.map(r=>[date(r.draw_date),r.winner,num(r.prize)]))
+}
+el('ranking').onchange=()=>{pages.leaders=0;standings()};
+el('order').onchange=()=>{pages.drawLog=0;historyList()};
+async function hall(){
+ if(busy)return;busy=true;
+ try{
+const r=await fetch('https://bokrrjnfwifpqvftllrk.supabase.co/rest/v1/rpc/nw_history',{method:'POST',headers:{apikey:'sb_publishable_9P5f1MAWkna_KY9SnVc5kw_dVWOhEOt','Content-Type':'application/json'},body:'{}'});if(!r.ok)throw Error();const data=await r.json();
+ const status=el('hallStatus');
+ status.hidden=!!data.length;
+ status.textContent=data.length?'':'The first official winner will appear here.';
+ const signature=JSON.stringify(data);
+ if(previous===signature)return;
+ rows=data.sort((a,b)=>b.draw_date.localeCompare(a.draw_date));
+ el('honors').hidden=!rows.length;
+ if(!rows.length){previous=signature;return}
+ const latest=rows[0];
+ el('heroWinner').textContent=latest.winner;el('heroPrize').textContent=gp(latest.prize);
+ el('heroDraw').textContent='Citadel Draw  ·  '+date(latest.draw_date,'long');
+ el('draws').textContent=num(rows.length);el('grand').textContent=gp(rows.reduce((s,r)=>s+Number(r.prize),0));
+ el('big').textContent=gp(rows.reduce((s,r)=>Math.max(s,r.prize),0));
+ standings();historyList();previous=signature
+ }catch{el('hallStatus').hidden=false;el('hallStatus').textContent=rows.length?'Showing the last available results. Reconnecting…':'Results unavailable. Retrying…'}
+ finally{busy=false}
+}
+hall();setInterval(()=>{if(!document.hidden)hall()},30000);window.addEventListener('focus',hall)
+</script>
+<section class="feature" id="join"><div class="wrap"><small>New, returning & veteran players</small><h2>Join Northern Warriors</h2><p>Join our Discord and introduce yourself with your RuneScape name, usual play times and what you enjoy doing. Ask for an in-game invite and arrange a world and meeting spot with a recruiter.</p><a class="btn gold" href="https://discord.gg/NorthernWarriors"><img src="discord.svg" alt="">Join Discord</a></div></section>
 </main><footer><span class="clan-emblem footer-logo" aria-hidden="true"><img src="crest.png" alt=""></span>Northern Warriors · RuneScape 3 fan community · Not affiliated with Jagex</footer>
 <dialog><form method="dialog"><button aria-label="Close">×</button></form><h3></h3><ol></ol><a class="btn gold" href="https://discord.gg/NorthernWarriors">Clan Discord ↗</a></dialog>
 <script>
