@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northern Warriors | RuneScape 3 Clan</title>
+<meta name="description" content="Join Northern Warriors for RuneScape 3 boss encounters, weekly skilling challenges and Citadel draws. Try the Dragon Wheel and explore the Hall of Fame.">
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="crest.css?v=2"></head><body>
+<header><div class="bar">
+<a class="brand" href="#home"><span class="clan-emblem" aria-hidden="true"><img src="crest.png" alt=""></span>Northern Warriors</a>
+<nav id="links"><a href="#home">Home</a><a href="#events">Events</a><a href="#ranks">Ranks</a><a href="#raffle">Dragon Wheel</a><a href="#official">Hall of Fame</a></nav>
+<a class="btn gold" href="https://discord.gg/NorthernWarriors"><img alt="" src="discord.svg">Join Discord</a>
+<button id="menu" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home">
+<button class="motion" aria-label="Switch to still background">Ⅱ</button>
+<div class="intro">
+<div class="label">RuneScape 3 Clan</div>
+<h1>Northern Warriors</h1>
+<p>Stand together. Rise together.</p>
+<div class="actions"><a class="btn gold" href="#join"><svg viewBox="0 0 24 24"><path d="m3 3 4 1 13 14-2 2L4 7ZM15 20l5-5m-2 3 4 4M14 9l4-5 4-1-1 4-5 5M9 14l-7 8m2-7 5 5"/></svg>Join the Clan</a>
+<a class="btn" href="dragon-raffle.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><path d="M12 2v8m0 4v8M2 12h8m4 0h8M5 5l5.5 5.5m3 3L19 19M5 19l5.5-5.5m3-3L19 5"/></svg>Dragon Wheel</a></div>
+</div><a href="#events" class="down" aria-label="Explore clan activities">⌄</a>
+</section>
+<section id="events" class="wrap">
+<h2>Clan Activities</h2>
+<div class="grid">
+<article><img src="clan-events.webp" alt="Warriors confronting an ice giant"><div><small>Group PvM</small><h3>Boss Encounters</h3><p>Learn a new fight or bring your experience to a team of clanmates.</p><button data-info="0">Plan a run ↗</button></div></article>
+<article><img src="skill-of-the-week.webp" alt="Clanmates crafting together"><div><small>Weekly challenge</small><h3>Skill of the Week</h3><p>Pick a personal XP goal and train alongside the clan in the featured skill.</p><button data-info="1">How to compete ↗</button></div></article>
+<article><img src="citadel-draw.webp" alt="Golden raffle wheel inside the Citadel"><div><small>Weekly rewards</small><h3>Citadel Draw</h3><p>Gather resources at the Citadel and work toward a place on the Dragon Wheel.</p><button data-info="2">Entry guide ↗</button></div></article>
+</div></section>
+<section class="split wrap" id="ranks"><img src="build-our-legacy.webp" alt="Clan fortress"><div><small>Clan ranks</small><h2>Rise Through the Ranks</h2>
+<p>Leadership looks at participation, Citadel contributions, recruitment and the help you give other players.</p>
+<details open><summary>Getting established</summary>Join an event, introduce yourself in clan chat and visit the Citadel. Ask a clanmate which resources the upkeep needs this week.</details>
+<details><summary>Helping the clan grow</summary>Bring a friend to an event, teach a boss mechanic or help a returning player set up their action bars. Share your contributions with leadership in Discord.</details>
+<details><summary>Senior promotions</summary>Leadership reviews senior ranks individually. Ask in Discord for the current requirements and what to work on next.</details></div></section>
+<section class="feature" id="raffle"><div class="wrap"><small>Practice raffle</small><h2>The Dragon Wheel</h2><p>Enter names, set a prize and spin for a winner. Practice draws stay in your browser and never count toward the official Hall of Fame.</p><a class="btn gold" href="dragon-raffle.html">Open Dragon Wheel →</a></div></section>
+<section class="wrap" id="official"><h2>Hall of Fame</h2>
+<p id="hallStatus" role="status">Loading official history…</p><div id="hall"></div></section><script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const db=createClient('https://ysujymtbrnwrmdppxsvw.supabase.co','sb_publishable_6ZxPzskGekysdqbDU6Qv_Q_ARURY6uI',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+const el=id=>document.getElementById(id), msg=t=>el('adminStatus').textContent=t, gp=n=>Number(n).toLocaleString('en-US')+' GP';
+async function hall(){const {data,error}=await db.from('raffle_history').select('winner,prize,draw_date,tickets').order('draw_date',{ascending:false});if(error){el('hallStatus').textContent=error.message;return}el('hallStatus').textContent=data.length+' completed draws · '+gp(data.reduce((s,r)=>s+Number(r.prize),0))+' awarded';const root=el('hall');root.replaceChildren();const add=(t,tag='p')=>{const p=document.createElement(tag);p.textContent=t;root.append(p)};if(!data.length){add('The first official winner will appear here.');return}if(data.length)add('Latest winner: '+data[0].winner+' — '+gp(data[0].prize),'h3');add('Winner history','h3');const counts=new Map();for(const r of data){add(r.draw_date+' · '+r.winner+' · '+gp(r.prize));counts.set(r.winner,(counts.get(r.winner)||0)+1)}add('Champions leaderboard','h3');for(const [n,c] of [...counts].sort((a,b)=>b[1]-a[1]))add(n+' — '+c+' win(s)')}
+hall().catch(()=>el('hallStatus').textContent='History unavailable. Please try again later.');
+</script><section class="feature" id="join"><div class="wrap"><small>New, returning & veteran players</small><h2>Join Northern Warriors</h2><p>Join our Discord and introduce yourself with your RuneScape name, usual play times and what you enjoy doing. Ask for an in-game invite and arrange a world and meeting spot with a recruiter.</p><a class="btn gold" href="https://discord.gg/NorthernWarriors"><img src="discord.svg" alt="">Join Discord</a></div></section>
+</main><footer><span class="clan-emblem footer-logo" aria-hidden="true"><img src="crest.png" alt=""></span>Northern Warriors · RuneScape 3 fan community · Not affiliated with Jagex</footer>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><h3></h3><ol></ol><a class="btn gold" href="https://discord.gg/NorthernWarriors">Clan Discord ↗</a></dialog>
+<script>
+const motion=document.querySelector(".motion"),hero=motion.parentElement;
+function setStill(still){hero.classList.toggle("still",still);motion.textContent=still?"▶":"Ⅱ";motion.setAttribute("aria-label",still?"Play animated background":"Switch to still background")}
+setStill(matchMedia("(prefers-reduced-motion: reduce)").matches);motion.onclick=()=>setStill(!hero.classList.contains("still"));
+const menu=document.querySelector('#menu'),nav=document.querySelector('nav'),modal=document.querySelector('dialog')
+menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('show'))
+nav.onclick=()=>{nav.classList.remove('show');menu.setAttribute('aria-expanded','false')}
+const tips=[
+['Check Discord for the boss, start time, world and team size. Tell the organiser if it’s your first kill.','Ask which combat style, unlocks and gear the encounter needs. Pack food, prayer supplies and a teleport.','Meet the team before the start to assign roles and agree on loot splits.'],
+['Look up the featured skill and the start and finish times in Discord.','Check the tracking rules before gaining XP. Record your starting XP if the organiser asks for screenshots.','Set a daily target and share your final progress before the deadline.'],
+['Enter the clan Citadel through the portal at the Clan Camp south of Falador.','Gather resources until you reach your weekly cap. Check the Citadel interface for your contribution total.','Follow the current Discord instructions for proof, entry deadlines and prizes. The practice wheel does not submit an entry.']]
+document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>{
+modal.querySelector('h3').textContent=b.parentElement.querySelector('h3').textContent
+modal.querySelector('ol').replaceChildren(...tips[b.dataset.info].map(t=>Object.assign(document.createElement('li'),{textContent:t})))
+modal.showModal()})
+function active(){let hash='#home';for(const s of document.querySelectorAll('main section'))if(s.getBoundingClientRect().top<innerHeight*.4)hash='#'+s.id
+for(const a of nav.children)a.classList.toggle('active',a.hash===hash)}
+addEventListener('scroll',active);active()
+</script></body></html>

@@ -1,0 +1,21 @@
+@keyframes prism{
+0%{filter:hue-rotate(0deg) saturate(1.7) brightness(1.2)}
+25%{filter:hue-rotate(90deg) saturate(2.1) brightness(2.7)}
+50%{filter:hue-rotate(180deg) saturate(1.7) brightness(1.2)}
+75%{filter:hue-rotate(270deg) saturate(2.1) brightness(2.7)}
+100%{filter:hue-rotate(360deg) saturate(1.7) brightness(1.2)}
+}
+.clan-emblem{position:relative;display:inline-block;flex:none;line-height:0}
+.clan-emblem img{display:block}
+.clan-emblem::before,.clan-emblem::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:url(crest.png) center/100% 100% no-repeat;
+ animation:prism 3.2s linear infinite;
+}
+.clan-emblem::before{clip-path:polygon(58% 30.1%,62.8% 31.3%,67.9% 34.7%,63% 34.3%,60.7% 33%)}
+.clan-emblem::after{clip-path:polygon(49.5% 78.9%,55% 84.8%,49.5% 92%,44% 84.8%)}
+@media(prefers-reduced-motion:reduce){.clan-emblem::before,.clan-emblem::after{animation:none}}
+.clan-emblem:is(.footer-logo,.title-logo,.winner-logo){display:block;margin:0 auto 10px;width:42px}
+.clan-emblem.title-logo{width:clamp(44px,4vw,68px)}
+.clan-emblem.winner-logo{width:86px}
+.clan-emblem:is(.footer-logo,.title-logo,.winner-logo) img{width:100%;height:auto}
