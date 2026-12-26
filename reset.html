@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://bokrrjnfwifpqvftllrk.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Leadership recovery | Northern Warriors</title>
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:Cinzel;src:url(cinzel.ttf)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#03091488,#030914eb),url(website-background.webp) center/cover fixed #091323;display:grid;min-height:100svh;place-items:center;font:16px/1.55 system-ui;color:#e1e8f1}
+main{width:min(92%,450px);padding:32px;background:#081321f7;border:1px solid #ac884b;border-radius:12px;text-align:center;box-shadow:0 18px 60px #0009}h1{font:25px Cinzel,serif;color:#ffdc99;margin:12px 0}label{text-align:left;display:block}input,button{font:inherit;color:white;background:#040a12;width:100%;border:1px solid #88704a;border-radius:5px;padding:11px;margin:6px 0 14px}button{background:linear-gradient(#ffe4ac,#d5a24f);font-weight:bold;color:#17100a;cursor:pointer}button:disabled{opacity:.6}a{color:#f4ca77}p{margin:12px 0 20px}
+</style></head>
+<body><main><img src="crest.png" width="78" alt="Northern Warriors"><h1>Leadership recovery</h1>
+<p id="msg" role="status">Enter your raffle account email to request a password reset link.</p>
+<form id="request" hidden><label>Email address<input type="email" id="mail" autocomplete="email" required></label><button>Send reset link</button></form>
+<form id="change" hidden><label>New raffle password<input type="password" id="first" minlength="12" autocomplete="new-password" required></label><label>Repeat new password<input type="password" id="second" minlength="12" autocomplete="new-password" required></label><button>Save new password</button></form>
+<a href="dragon-raffle.html">Back to the Dragon Wheel</a>
+</main><script>
+(()=>{
+const el=id=>document.getElementById(id), say=s=>el('msg').textContent=s, endpoint='https://bokrrjnfwifpqvftllrk.supabase.co/auth/v1/',apikey='sb_publishable_9P5f1MAWkna_KY9SnVc5kw_dVWOhEOt';
+const params=new URLSearchParams(location.hash.slice(1));
+let token=params.get('type')==='recovery'?params.get('access_token'):null;
+const expired=params.has('error')||new URLSearchParams(location.search).has('error');
+history.replaceState(null,'',location.pathname);
+params.delete('access_token');params.delete('refresh_token');
+const form=el(token?'change':'request');form.hidden=false;
+if(token)say('Choose a unique password of at least 12 characters for your raffle account.');
+else if(expired)say('This link is invalid or expired. Request a new link below.');
+form.onsubmit=async e=>{
+ e.preventDefault();
+ const button=form.querySelector('button'),changing=!!token;
+ if(changing&&el('first').value!==el('second').value)return say('The passwords do not match.');
+ button.disabled=true;
+ try{
+ const response=await fetch(endpoint+(changing?'user':'recover?redirect_to='+encodeURIComponent('https://omccartan08-hash.github.io/northern-warriors-v2/reset.html')),{method:changing?'PUT':'POST',headers:{apikey,'Content-Type':'application/json',...(changing?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(changing?{password:el('first').value}:{email:el('mail').value.trim()}),redirect:'error',cache:'no-store'});
+ if(!response.ok){
+ if(response.status===429)return say('Too many requests. Wait a few minutes before trying again.');
+ if(changing&&[401,403].includes(response.status)){location.replace('reset.html?error=expired');return}
+ return say(changing?'Unable to save. Try a different password or request a fresh link.':'Unable to send the email. Please try again later.')
+ }
+ form.reset();form.hidden=true;
+ if(changing){
+ const auth='Bearer '+token;token=null;
+ say('Password updated. Return to the wheel and select Leadership to sign in.');
+ fetch(endpoint+'logout?scope=local',{method:'POST',headers:{apikey,Authorization:auth},keepalive:true}).catch(()=>{});
+ }else say('If your account is eligible, check your inbox and spam folder for the link.');
+ }catch{say('Connection failed. Check your network and try again.')}finally{button.disabled=false}
+};
+})();
+</script></body></html>
