@@ -24,3 +24,12 @@ h1{font-size:clamp(32px,4vw,54px)}
 #saveOdds:disabled{cursor:not-allowed}
 @media(max-width:960px){#tabs{grid-template-columns:repeat(3,1fr)}#tabs button:last-child{grid-column:auto}}
 @media(max-width:580px){#tabs{grid-template-columns:repeat(2,1fr)}.oddsRow{grid-template-columns:14px minmax(0,1fr) 82px;gap:6px;font-size:13px}.oddsRow input:not([type=checkbox]){padding:10px 5px}}
+.oddsRow{grid-template-columns:32px minmax(0,1fr) 112px 102px}
+#desk .oddsRow button{color:#ffb8a8;padding:10px 4px}
+#desk .oddsRow button:disabled{cursor:not-allowed;opacity:.4}
+#desk #addPrize{margin:14px 0;border-color:#c99247;color:#ffdb98}
+@media(max-width:620px){
+.oddsRow{grid-template-columns:20px minmax(0,1fr) 76px;gap:4px}
+#prizeFields .oddsRow{padding:5px 0 10px;border-bottom:1px solid #ffffff22}
+#desk .oddsRow button{grid-column:3;padding:5px;font-size:13px}
+}

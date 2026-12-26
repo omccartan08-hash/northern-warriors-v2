@@ -49,3 +49,7 @@ button:disabled{opacity:.6;cursor:wait}
 @media(prefers-reduced-motion:reduce){.gems i,.needle:after{animation-play-state:paused}}
 .gems .dragon-eye{left:55.2%;top:44.35%;width:1.65%;aspect-ratio:1.65;rotate:24deg;transform:none;translate:-50% -50%;background:radial-gradient(ellipse,#fff 5%,#f295ff 24%,#b000ea 52%,#41034c 90%);box-shadow:0 0 4px #ed65ff,0 0 9px #ac00ee}
 .gems .dragon-eye{left:55%;top:44.58%}
+#odds{max-height:320px;overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+#odds div{overflow-wrap:anywhere}
+#odds b{white-space:nowrap}
+@media(max-width:560px){#odds{grid-template-columns:1fr}}

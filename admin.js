@@ -119,24 +119,45 @@ let published=null,dirtyOdds=false;
 function populateOdds(cfg){
  published=cfg;
  $('prizeFields').replaceChildren();
- cfg.items.forEach(([label,percent],i)=>{
-  const row=add($('prizeFields'),'div','');row.className='oddsRow';
-  add(row,'span',i+1);
-  const name=add(row,'input',''),chance=add(row,'input','');
-  name.value=label;name.required=true;name.maxLength=36;
-  name.setAttribute('aria-label','Prize '+(i+1));
-  chance.type='number';chance.min=0;chance.max=100;chance.step='0.01';chance.required=true;chance.value=percent;
-  chance.setAttribute('aria-label','Chance '+(i+1)+' in percent');
- });
- checkOdds();
+ cfg.items.forEach(([label,percent])=>appendPrize(label,percent));
+ numberRows();
 }
+function appendPrize(label,percent){
+ const row=add($('prizeFields'),'div','');row.className='oddsRow';
+ add(row,'span','');
+ const name=add(row,'input',''),chance=add(row,'input','');
+ name.value=label;name.required=true;name.maxLength=36;name.placeholder='Prize and quantity';
+ chance.type='number';chance.min=0;chance.max=100;chance.step='0.01';chance.required=true;chance.value=percent;
+ const remove=add(row,'button','Remove');remove.type='button';
+ remove.onclick=()=>{
+  if(busy||$('prizeFields').childElementCount<=1)return;
+  row.remove();numberRows();
+ };
+ return name;
+}
+function numberRows(){
+ const fields=$('prizeFields');
+ Array.from(fields.children).forEach((row,i)=>{
+  const [number,name,chance,remove]=row.children;
+  number.textContent=i+1;
+  name.setAttribute('aria-label','Prize '+(i+1));
+  chance.setAttribute('aria-label','Chance '+(i+1)+' in percent');
+  remove.setAttribute('aria-label','Remove prize '+(i+1));
+  remove.disabled=fields.childElementCount===1;
+ });
+ say('');checkOdds();
+}
+$('addPrize').onclick=()=>{
+ if(busy)return;
+ const name=appendPrize('',0);numberRows();name.focus();
+};
 function checkOdds(){
  const draft=Array.from($('prizeFields').children,row=>[row.children[1].value.trim(),row.children[2].valueAsNumber]);
  const total=draft.reduce((sum,p)=>sum+Math.round(p[1]*100),0);
- const unique=new Set(draft.map(p=>p[0].toLowerCase())).size===8;
- const valid=draft.length===8&&draft.every(p=>p[0])&&$('prizeForm').checkValidity();
+ const unique=new Set(draft.map(p=>p[0].toLowerCase())).size===draft.length;
+ const valid=draft.length>0&&draft.every(p=>p[0])&&$('prizeForm').checkValidity();
  dirtyOdds=JSON.stringify(draft)!==JSON.stringify(published?.items);
- $('sum').textContent=!valid?'Check all eight names and percentages.':!unique?'Use a different name for each prize.':'Total '+total/100+'%'+(total===10000?' · Balanced':total<10000?' · Add '+(10000-total)/100+'%':' · Remove '+(total-10000)/100+'%');
+ $('sum').textContent=!valid?'Check all names and percentages.':!unique?'Use a different name for each prize.':'Total '+total/100+'%'+(total===10000?' · Balanced':total<10000?' · Add '+(10000-total)/100+'%':' · Remove '+(total-10000)/100+'%');
  $('saveOdds').disabled=!valid||!unique||total!==10000||!dirtyOdds;
  return draft;
 }

@@ -34,10 +34,14 @@ function handle(id,event,fn){
 }
 function wheel(){
  let prizes=[],version;
- const disc=$('disc'),ctx=disc.getContext('2d'),step=Math.PI/4;
+ const disc=$('disc'),ctx=disc.getContext('2d');
  disc.insertAdjacentHTML('afterend','<div class="gems" aria-hidden="true"><i class="dragon-eye"></i><i style="left:32.316%;top:10.268%;width:4.134%;background-size:2322.222%;background-position:30.750% 6.750%;animation-delay:0.0s"></i><i style="left:67.378%;top:10.268%;width:4.134%;background-size:2322.222%;background-position:68.917% 6.750%;animation-delay:-0.4s"></i><i style="left:89.732%;top:34.306%;width:3.981%;background-size:2411.538%;background-position:93.178% 32.945%;animation-delay:-0.8s"></i><i style="left:89.426%;top:66.689%;width:4.134%;background-size:2322.222%;background-position:92.917% 68.167%;animation-delay:-1.2000000000000002s"></i><i style="left:72.507%;top:85.751%;width:4.134%;background-size:2322.222%;background-position:74.500% 88.917%;animation-delay:-1.6s"></i><i style="left:26.880%;top:86.440%;width:3.981%;background-size:2411.538%;background-position:24.875% 89.601%;animation-delay:-2.0s"></i><i style="left:10.115%;top:64.852%;width:3.828%;background-size:2508.000%;background-position:6.728% 66.113%;animation-delay:-2.4000000000000004s"></i><i style="left:10.191%;top:34.383%;width:3.981%;background-size:2411.538%;background-position:6.739% 33.028%;animation-delay:-2.8000000000000003s"></i></div>');
  ctx.translate(480,480);
  function paint(){
+ const count=prizes.length,step=Math.PI*2/count;
+ const numbered=count>12;
+ const width=Math.min(168,Math.floor(420*Math.tan(Math.PI/Math.max(3,count))*.91));
+ const interval=Math.ceil(count/48);
  ctx.clearRect(-480,-480,960,960);$('odds').replaceChildren();
  prizes.forEach(([name,chance],i)=>{
   const words=name.split(' ');
@@ -52,19 +56,27 @@ function wheel(){
   ctx.beginPath();ctx.arc(0,0,365,a,b);ctx.arc(0,0,155,b,a,true);ctx.closePath();
   const g=ctx.createRadialGradient(0,0,155,0,0,365);
   g.addColorStop(0,'#090f1c');g.addColorStop(.55,!i?'#a85515':i%2?'#12646b':'#283965');g.addColorStop(1,!i?'#502012':'#091529');
-  ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#e2ac5e';ctx.lineWidth=4;ctx.stroke();
+  ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#e2ac5e';ctx.lineWidth=Math.min(4,200/count);ctx.stroke();
   ctx.shadowColor='#030509';ctx.shadowBlur=5;ctx.shadowOffsetY=3;ctx.textAlign='center';
-  ctx.fillStyle='#ffe4a1';ctx.font='bold 46px Georgia';ctx.fillText(amount,0,item?-269:-249,168);
-  ctx.font='bold 30px Georgia';ctx.fillStyle='#fff8e4';ctx.fillText(item,0,-229,164);
+  if(numbered){
+   if(i%interval===0){
+    ctx.fillStyle='#ffe4a1';ctx.font='bold '+Math.max(19,Math.min(46,900/count))+'px Georgia';
+    ctx.fillText(i+1,0,-277,Math.max(29,width));
+   }
+  }else{
+  ctx.fillStyle='#ffe4a1';ctx.font='bold 46px Georgia';ctx.fillText(amount,0,item?-269:-249,width);
+  ctx.font='bold 30px Georgia';ctx.fillStyle='#fff8e4';ctx.fillText(item,0,-229,width);
   ctx.fillStyle='#edbc63';ctx.font='22px serif';ctx.fillText('◆',0,-185);
+  }
   ctx.restore();
  });
- for(const [name,n] of [...prizes].sort((a,b)=>b[1]-a[1]))add(add($('odds'),'div',name),'b',n+'%');
+ const list=numbered?prizes:[...prizes].sort((a,b)=>b[1]-a[1]);
+ list.forEach(([name,n],i)=>add(add($('odds'),'div',(numbered?(i+1)+'. ':'')+name),'b',n+'%'));
  }
  let angle=0;
  async function loadOdds(){
   const config=await post('rest/v1/rpc/nw_prizes',{});
-  prizes=config.items;version=config.version;paint();
+  prizes=config.items;version=config.version;angle=0;disc.style.transform='';paint();
  }
  $('spin').disabled=true;
  loadOdds().catch(()=>say('Unable to load prizes. Refresh this page to retry.')).finally(()=>{$('spin').disabled=!version});
@@ -82,7 +94,7 @@ function wheel(){
     return say('Prizes changed. Your code is unused. Review the new odds and spin again.');
    }
    const i=prizes.findIndex(p=>p[0]===r.prize);
-   const end=angle+1800+(360-i*45-angle%360)%360;
+   const end=angle+1800+(360-i*360/prizes.length-angle%360)%360;
    say(r.previous?'Retrieving your prize…':'Spinning…');
    const turn=n=>'rotate('+n+'deg)';
    if(!r.previous&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
