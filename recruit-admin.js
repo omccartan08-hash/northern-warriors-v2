@@ -9,18 +9,18 @@ function changed(){
 }
 function choose(){
  const m=selected();
- by.replaceChildren(new Option('Pending · no credit',''));
+ by.replaceChildren(new Option(m?.complete?'Complete · no credit':'Pending · no credit',''));
  for(const r of [...list].sort((a,b)=>a.name.localeCompare(b.name)))if(r.name!==member.value)by.add(new Option(r.name+(r.active?'':' (former)'),r.name));
  by.value=m?.recruiter||'';
- $('currentRecruiter').textContent=m?'Current recruiter · '+(m.recruiter||'Pending'):'';
+ $('currentRecruiter').textContent=m?'Current recruiter · '+(m.recruiter||(m.complete?'Complete':'Pending')):'';
  changed();
 }
 function populate(data,name){
  list=data.members;
  member.replaceChildren(new Option('Select a clanmate',''));
- for(const r of list)member.add(new Option(r.name+' · '+(r.recruiter||'Pending'),r.name));
+ for(const r of list)member.add(new Option(r.name+' · '+(r.recruiter||(r.complete?'Complete':'Pending')),r.name));
  member.value=name||'';choose();
- $('recStatus').textContent=list.filter(r=>!r.recruiter).length+' pending · '+list.length+' records';
+ $('recStatus').textContent=list.filter(r=>!r.recruiter&&!r.complete).length+' pending · '+list.length+' records';
 }
 async function refreshList(){
  const auth=token;

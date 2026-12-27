@@ -103,7 +103,7 @@
    for(const [key,x] of pending){
     const m=roster.find(n=>n.active&&norm(n.name)===x.recruit),r=roster.find(n=>n.active&&norm(n.name)===x.recruiter);
     if(!r||!m){note('Checking detected names against the next clan roster…');continue}
-    if(m.recruiter){pending.delete(key);continue}
+    if(m.recruiter||m.complete){pending.delete(key);continue}
     const age=Date.now()-Date.parse(m.joined);
     const exact=x.count===roster.filter(n=>n.active).length;
     if(exact&&auto.checked&&x.hits>=2&&m.revision===0&&age>=0&&age<900000&&!busy&&![...pending.values()].some(y=>y.recruit===x.recruit&&y.recruiter!==x.recruiter)){

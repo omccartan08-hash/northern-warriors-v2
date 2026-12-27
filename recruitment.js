@@ -11,10 +11,10 @@ function render(){
  const query=el('search').value.trim().toLowerCase().replaceAll('_',' '),box=el('records');
  box.replaceChildren();
  for(const m of members){
-  if(![true,m.recruiter,!m.recruiter,!m.joined][el('filter').selectedIndex]||!(m.name+' '+(m.recruiter||'')).toLowerCase().replaceAll('_',' ').includes(query))continue;
+  if(![true,m.recruiter,!m.recruiter&&!m.complete,!m.joined,m.complete||m.recruiter][el('filter').selectedIndex]||!(m.name+' '+(m.recruiter||'')).toLowerCase().replaceAll('_',' ').includes(query))continue;
   const row=add(box,'div');row.className='member';
   const name=add(row,'b',m.name);if(!m.active)add(name,'em','Former member');
-  add(row,'span',m.recruiter||'Pending').className=m.recruiter?'capped':'pending';
+  add(row,'span',m.recruiter||(m.complete?'Complete':'Pending')).className=m.recruiter||m.complete?'capped':'pending';
   add(row,'span',m.joined?m.joined.slice(0,10):'Original roster');
  }
  if(!box.children.length)add(box,'p','No matching records.');
@@ -36,8 +36,9 @@ async function load(){
  if(!totals.size)add(el('leaders'),'p','The first confirmed recruiter will appear here.');
  note('counts','Current members',members.filter(m=>m.active).length);
  note('counts','New names since tracking began',members.filter(m=>m.joined).length);
+ note('counts','Completed records',members.filter(m=>m.complete||m.recruiter).length);
  note('counts','Confirmed credits',members.filter(m=>m.recruiter).length);
- note('counts','Pending credit',members.filter(m=>!m.recruiter).length);
+ note('counts','Pending credit',members.filter(m=>!m.recruiter&&!m.complete).length);
  render();
  }catch{el('syncTime').textContent='Refresh delayed · Retrying in one minute'}
 }
