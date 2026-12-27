@@ -8,14 +8,24 @@ function add(parent,tag,text=''){
 function note(id,a,b,sub){
  const row=add(el(id),'div');row.className='note';const name=add(row,'b',a);if(sub)add(name,'em',sub);add(row,'span',b)
 }
+function visibility(m){
+ if(Date.now()-Date.parse(data.tick)>180000)return 2;
+ if(m.public===false)return 0;
+ return m.public===true && Date.now()-Date.parse(m.checked)<180000?1:2;
+}
 function roster(){
  if(!data)return;
  const box=el('members');box.replaceChildren();
  const query=el('search').value.toLowerCase().replaceAll('_',' ').trim(),filter=el('filter').selectedIndex;
  for(const m of [...data.members].sort((a,b)=>Number(!!b.cap)-Number(!!a.cap)||Number(!!b.visit)-Number(!!a.visit)||a.name.localeCompare(b.name))){
- if(!m.name.toLowerCase().replaceAll('_',' ').includes(query)||![true,m.cap,m.visit,!m.cap&&!m.visit][filter])continue;
+ const status=visibility(m);
+ if(!m.name.toLowerCase().replaceAll('_',' ').includes(query)||![true,m.cap,m.visit,!m.cap&&!m.visit,status===0,status===1,status===2][filter])continue;
  const row=add(box,'div');row.className='member';
- add(add(row,'b',m.name),'em',m.rank);
+ const who=add(row,'b',m.name);
+ add(who,'em',m.rank);
+ const badge=add(who,'span',['Private or unavailable','Public log','Log unconfirmed'][status]);
+ badge.className='visibility state'+status;
+ if(m.checked)badge.title='Last readable '+stamp(m.checked)+' UTC';
  const label=add(row,'span',m.cap?'Capped':m.visit?'Visited':'No record');
  if(m.cap)label.className='capped';
  if(m.cap||m.visit)add(label,'em',stamp(m.cap||m.visit));
@@ -35,6 +45,9 @@ async function sync(){
  const d=await res.json(),members=d.members;
  const caps=members.filter(m=>m.cap).length,visits=members.filter(m=>m.visit).length;
  data=d;
+ const counts=[0,0,0];
+ for(const m of members)counts[visibility(m)]++;
+ el('logCounts').textContent=counts[1]+' public · '+counts[0]+' private or unavailable · '+counts[2]+' unconfirmed';
  el('syncTime').textContent=(Date.now()-Date.parse(d.roster)>180000?'Delayed · Last roster ':'Updates every minute · ')+stamp(d.roster)+' UTC';
  for(const id of ['stats','new','news','past'])el(id).replaceChildren();
  for(const [key,n] of [['Members',members.length],['Visited',visits],['Capped',caps],['Participation',Math.round(100*caps/members.length)+'%']]){
@@ -49,7 +62,7 @@ async function sync(){
  if(!d.changes?.length)add(el('news'),'p','No changes since tracking began.');
  for(const w of d.past||[])note('past',w.since.slice(0,10),w.caps+' capped');
  countdown();roster();
- }catch{el('syncTime').textContent='Update unavailable · Retrying in one minute'}
+ }catch{if(data){data.tick='1970-01-01';roster();el('logCounts').textContent='Visibility checks delayed.'}el('syncTime').textContent='Update unavailable · Retrying in one minute'}
 }
 el('search').oninput=el('filter').onchange=roster;
 sync();setInterval(sync,60000);setInterval(countdown,15000);

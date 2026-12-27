@@ -3,7 +3,7 @@
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://bokrrjnfwifpqvftllrk.supabase.co; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Clan Activity | Northern Warriors</title>
 <link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=solid3"><link rel="stylesheet" href="crest.css"><link rel="stylesheet" href="rewards.css?v=flex1">
-<link rel="stylesheet" href="activity.css"><script defer src="activity.js"></script></head><body>
+<link rel="stylesheet" href="activity.css?v=logs1"><script defer src="activity.js?v=logs1"></script></head><body>
 <header><div class="bar"><a class="brand" href="index.html"><span class="clan-emblem" aria-hidden="true"><img src="crest.png" alt=""></span>Northern Warriors</a><div class="jump"><a href="dragon-raffle.html">Dragon Wheel</a><a href="admin.html">Leadership</a></div></div></header>
 <main>
 <div class="label">Northern Warriors</div><h1>Clan Activity</h1>
@@ -16,7 +16,8 @@
 <p id="summary"></p><a id="go" class="btn gold" href="dragon-raffle.html">Dragon Wheel →</a>
 </div><div class="panel"><small>First seen</small><h2>Latest recruits</h2><div id="new"></div></div></div>
 <div class="panel roster"><h2>Clan roster</h2>
-<div class="row"><input type="search" id="search" placeholder="Find a clanmate" aria-label="Find a clanmate"><select aria-label="Activity filter" id="filter"><option>All members</option><option>Capped</option><option>Visited</option><option>No record</option></select></div>
+<div class="logSummary"><strong>Adventurer’s Logs</strong><p id="logCounts">Checking visibility…</p><p class="fine">Jagex may hide a log for privacy or return the same error for a missing player. A public log can still have Citadel events disabled.</p></div>
+<div class="row"><input type="search" id="search" placeholder="Find a clanmate" aria-label="Find a clanmate"><select aria-label="Activity filter" id="filter"><option>All members</option><option>Capped</option><option>Visited</option><option>No record</option><option>Private or unavailable</option><option>Public logs</option><option>Unconfirmed logs</option></select></div>
 <div class="member heading"><span>Player &amp; rank</span><span>Citadel</span><span>Cap ticket</span></div>
 <div id="members"></div>
 <p class="fine">One free entry per confirmed weekly cap. Visits alone do not earn tickets. Manual entries and extras appear on the Dragon Wheel. Activity logs may be private, incomplete or delayed by 10 minutes or more. Contact leadership about missing caps.</p></div>

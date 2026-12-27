@@ -16,3 +16,10 @@ progress{width:100%;accent-color:#54d5cb;margin:12px 0}
 .capped{color:#6be8d9}
 #syncTime{color:#99e4e0}
 @media(max-width:700px){.columns{grid-template-columns:1fr}#stats{grid-template-columns:repeat(2,1fr);gap:8px}#stats div,.report .panel{padding:14px}.member,.note{font-size:13px}.member em,.note em{font-size:11px}.report .row{font-size:12px}.member{grid-template-columns:1.1fr 1fr 1fr}}
+.logSummary{border-left:3px solid #be9353;background:#071523b0;margin:14px 0;padding:12px 16px}
+.logSummary strong{color:#ffe3a6}
+.logSummary p{margin:4px 0}
+.visibility{display:block;font:12px/1.45 system-ui;margin-top:4px;color:#b6c2d7}
+.state0{color:#ffaf88;font-weight:600}
+.state1{color:#89dac3}
+@media(max-width:560px){#filter,#search{width:100%;flex-basis:100%}.visibility{font-size:11px}}
