@@ -1,0 +1,18 @@
+.report a{color:#ffda95}
+.report{max-width:950px}
+.report .leader{margin:18px 0;background:linear-gradient(95deg,#071426 8%,#081523da 48%,#09142543),url(skill-of-the-week.webp) right 40%/cover}
+.leader h2{font-size:clamp(27px,4vw,44px);overflow-wrap:anywhere}
+.leader strong{font:bold clamp(22px,3vw,34px) Georgia;color:#ffda95}
+.leader p{max-width:540px;margin-bottom:0;text-shadow:0 1px 4px #000}
+#modes{display:flex;gap:5px}
+#modes button{cursor:pointer;padding:11px 16px;border-radius:4px;background:#08121e;color:#eeddbd;border:1px solid #43516a}
+#modes button[aria-pressed=true]{background:#ffd189;color:#1b1410;border-color:#ffda95}
+#search{max-width:310px}
+.line{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:12px;position:relative;padding:15px 0;border-bottom:1px solid #ffffff17}
+.line :last-child{text-align:right}
+.line b{font-variant-numeric:tabular-nums;color:#f5eada}
+.line em{display:block;text-align:left!important;font:12px system-ui;color:#abc1cf;margin-top:3px}
+.line i{position:absolute;bottom:0;height:2px;left:0;background:linear-gradient(90deg,#25919c,#8be5dc);opacity:.65}
+.top i{background:linear-gradient(90deg,#be7b26,#ffdb84)}
+.top b,.top>span:first-child{color:#ffda95}
+@media(max-width:700px){.line{grid-template-columns:33px 1fr auto;gap:6px;font-size:13px}.line em{font-size:11px}.report .panel{padding:14px}#modes{width:100%}#modes button{flex:1;font-size:12px;padding:10px 2px}#search{max-width:none}.line>span{overflow-wrap:anywhere}.leader p{font-size:13px}}
