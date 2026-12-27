@@ -1,0 +1,22 @@
+.report .panel{margin-bottom:20px}
+.report .arena{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(22px,5vw,66px);padding:36px 6%;background:linear-gradient(110deg,#080e21ab,#0a1424ef 55%,#10162af2),url(raffle-card.webp) center/cover;border:1px solid #bb9255}
+.arena h2{font:bold clamp(28px,4vw,46px) Georgia;color:#ffdfa0;margin:10px 0;overflow-wrap:anywhere}
+.arena strong{color:#94ebe2;font-size:18px}
+.arena p{max-width:490px;font-size:15px}
+#signal{font-size:13px;color:#c3b5e5}
+.orb{position:relative;width:clamp(196px,25vw,290px);aspect-ratio:1;border-radius:50%;background:radial-gradient(#593c87,#1e1947 53%,#050c19 70%);box-shadow:0 0 36px #956bff66,inset 0 0 22px #8654bd;border:4px double #ffcf76}
+#cage{position:absolute;inset:0;animation:orbit 45s linear infinite;border-radius:50%;border:2px dashed #e3b97777}
+#cage b,#entries b,#ball{display:grid;place-items:center;border-radius:50%;font:bold 16px Georgia;color:#170f23;background:radial-gradient(circle at 32% 22%,white,var(--tint,#ffda87) 45%,#663714);box-shadow:inset -2px -4px 6px #18082e55,0 3px 7px #0009}
+#cage b{position:absolute;width:15%;aspect-ratio:1;font-size:clamp(12px,1.55vw,18px)}
+#ball{position:absolute;inset:23%;font-size:clamp(32px,4.5vw,52px);border:4px double #9b6530;box-shadow:0 0 24px #ffb65480,inset -5px -9px 14px #68360faa}
+.rolling #cage{animation-duration:1.4s}
+.won #ball{animation:pop .65s ease-out}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(.4)}65%{transform:scale(1.16)}}
+#entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:10px;margin-top:16px}
+#entries div{display:flex;align-items:center;gap:10px;background:#131f32;border:1px solid #38435a;border-radius:7px;padding:10px;font-weight:bold}
+#entries b{width:42px;height:42px;flex-shrink:0;font-size:15px}
+#entries .winner{color:#ffe5a7;border-color:#ffcf72;background:#49321d}
+#findBall{width:min(100%,280px)}
+@media(max-width:650px){.report .arena{grid-template-columns:1fr;text-align:center;padding:24px 14px}.orb{margin:auto}.report .panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){#cage,.won #ball{animation:none}}
