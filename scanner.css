@@ -1,0 +1,7 @@
+#scanner{border:1px solid #54647a;border-radius:8px;padding:14px;margin:16px 0;background:#081524}
+#scanner summary{cursor:pointer;color:#ffdc94;font-weight:600}
+#cropGame{display:block;width:100%;touch-action:none;cursor:crosshair;margin-top:12px}
+#autoCredit{width:auto}
+#scanNote{color:#9ae7e6}
+#matches div{padding:10px 0;border-top:1px solid #ffffff26;overflow-wrap:anywhere}
+#matches button{margin:4px}

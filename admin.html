@@ -3,7 +3,7 @@
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://bokrrjnfwifpqvftllrk.supabase.co; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Clan Admin | Northern Warriors</title>
 <link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=solid3"><link rel="stylesheet" href="crest.css"><link rel="stylesheet" href="rewards.css?v=flex1">
-<script defer src="rewards.js?v=flex1"></script><link rel="stylesheet" href="admin.css?v=flex1"><script defer src="homepage.js"></script><script defer src="admin.js?v=flex1"></script><link rel="stylesheet" href="recruitment.css"><script defer src="recruit-admin.js"></script></head><body>
+<script defer src="rewards.js?v=flex1"></script><link rel="stylesheet" href="admin.css?v=flex1"><script defer src="homepage.js"></script><script defer src="admin.js?v=flex1"></script><link rel="stylesheet" href="recruitment.css"><script defer src="recruit-admin.js"></script><link rel="stylesheet" href="scanner.css"><script defer src="scanner.js"></script></head><body>
 <header><div class="bar"><a class="brand" href="index.html"><span class="clan-emblem" aria-hidden="true"><img src="crest.png" alt=""></span>Northern Warriors</a><div class="jump"><a target="_blank" rel="noopener" href="dragon-raffle.html">Dragon Wheel</a><a target="_blank" rel="noopener" href="prize-wheel.html">← Prize Wheel</a></div></div></header>
 <main><div class="label">Leadership only</div><h1>Clan Admin</h1>
 <div id="access" class="panel narrow"><h2>Leadership sign in</h2><p>Use your Northern Warriors raffle account.</p>
@@ -15,7 +15,13 @@
 <div id="statusSlot"></div>
 <div class="pane" id="recruit" hidden><div class="row"><h2>Recruitment</h2><a href="recruitment.html" target="_blank" rel="noopener">View leaderboard ↗</a></div>
 <p>Confirm the recruiter’s name using the clan broadcast or your records. Saving a correction moves the credit to the new recruiter.</p>
-<button id="reloadRecruit">Refresh roster</button><p id="recStatus" role="status"></p>
+<details id="scanner"><summary>Clan chat scanner</summary>
+<p>Share only the RuneScape window, then drag over the clan chat messages. Keep broadcasts visible and this tab open. Screenshots and chat stay in this browser. Only matched names are used for credits.</p>
+<button id="shareGame">Choose game window</button> <button id="endGame" hidden>Stop sharing</button>
+<canvas id="cropGame" hidden></canvas><p id="scanNote" role="status">Scanner off</p>
+<label><input id="autoCredit" type="checkbox"> Automatically credit new joins after two matching scans</label>
+<p class="fine">Requires a matching clan member count and an uncredited recruit first seen in the past 15 minutes. Text recognition can miss or misread messages. Use a system-only chat view to reduce false matches. Review suggestions below.</p>
+<div id="matches"></div></details><button id="reloadRecruit">Refresh roster</button><p id="recStatus" role="status"></p>
 <form id="creditForm"><label>Recruit<select id="recruitName" required></select></label><label>Recruited by<select id="recruiterName"><option value="">Pending</option></select></label><p id="currentRecruiter"></p><button class="btn gold" id="creditSave" disabled>Save credit</button></form></div>
 <div class="pane" id="overview">
 <div class="row"><h2>Clan overview</h2><button id="sync">Refresh all</button></div>
