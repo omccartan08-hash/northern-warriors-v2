@@ -1,4 +1,13 @@
 (()=>{
+ function showUpdated(name,reading){
+  const line=document.createElement('em'),time=document.createElement('time');
+  if(Number.isFinite(Date.parse(reading))){
+   time.dateTime=reading;
+   time.textContent=new Date(reading).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'})+' UTC';
+   line.append('Updated ',time);
+  }else line.textContent='Awaiting XP reading';
+  name.append(line);
+ }
  const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
  const labels={overall:'Overall XP',clan:'Clan XP',gained:'XP gained',daily:'Daily XP gained',weekly:'Weekly XP gained',monthly:'Monthly XP gained'};
  const stamp=s=>new Date(s).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC';
@@ -34,6 +43,7 @@
    add(row,'span',value==null?'—':'#'+rank);
    const name=add(row,'span',m.name);
    add(name,'em',since(m)?(partial(m)?'Partial · ':'Since ')+stamp(since(m)):m.rank);
+   showUpdated(name,m[field]);
    const score=add(row,'b',value==null?'Unavailable':fmt(value));
    if(value!=null&&Date.now()-Date.parse(m[field])>180000)add(score,'em','Last known');
    if(value>0)add(row,'i','').style.width=(value/best*100)+'%';

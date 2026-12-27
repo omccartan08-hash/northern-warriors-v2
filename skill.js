@@ -1,4 +1,13 @@
 (()=>{
+ function showUpdated(name,reading){
+  const line=document.createElement('em'),time=document.createElement('time');
+  if(Number.isFinite(Date.parse(reading))){
+   time.dateTime=reading;
+   time.textContent=new Date(reading).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'})+' UTC';
+   line.append('Updated ',time);
+  }else line.textContent='Awaiting XP reading';
+  name.append(line);
+ }
  const el=id=>document.getElementById(id);
  const names='Attack Defence Strength Constitution Ranged Prayer Magic Cooking Woodcutting Fletching Fishing Firemaking Crafting Smithing Mining Herblore Agility Thieving Slayer Farming Runecrafting Hunter Construction Summoning Dungeoneering Divination Invention Archaeology Necromancy'.split(' ');
  const admin=el('skills'),pick=el(admin?'pickSkill':'preview');
@@ -64,7 +73,7 @@
    }
    const total=document.createElement('em');total.textContent=fmt(p.xp)+' XP';
    if(p.checked){total.title=date(p.checked);if((active(data)||preview)&&Date.parse(data.now)-Date.parse(p.checked)>300000)total.textContent+=' · delayed'}
-   name.append(p.player,total);gain.textContent=(p.gain>0?'+':'')+fmt(p.gain);
+   name.append(p.player,total);showUpdated(name,p.checked);gain.textContent=(p.gain>0?'+':'')+fmt(p.gain);
    list.append(line);
   });
   if(!list.childElementCount)list.textContent='No matching clanmates.';
