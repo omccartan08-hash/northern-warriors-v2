@@ -1,0 +1,10 @@
+.report a{color:#ffdc95}
+.report .champ{background:linear-gradient(100deg,#07121bfa,#102136d9),url(community.webp) center/cover}
+#leaders,#counts{margin-top:16px;max-height:330px;overflow:auto}
+#leaders .note:first-child{background:linear-gradient(95deg,#d69b3838,transparent);padding-left:10px;font-size:19px}
+#leaders .note span,#counts .note span{font:bold 21px Georgia;color:#9de9dd}
+.pending{color:#b3bfcd}
+#recruit select{display:block;width:100%;margin:8px 0 20px}
+#recruit form{max-width:580px}
+#desk #tabs{grid-template-columns:repeat(4,1fr)}
+@media(max-width:740px){#desk #tabs{grid-template-columns:repeat(2,1fr)}}
