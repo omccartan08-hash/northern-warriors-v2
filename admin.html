@@ -3,7 +3,7 @@
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://bokrrjnfwifpqvftllrk.supabase.co; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Clan Admin | Northern Warriors</title>
 <link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=solid3"><link rel="stylesheet" href="crest.css"><link rel="stylesheet" href="rewards.css?v=flex1">
-<script defer src="rewards.js?v=flex1"></script><link rel="stylesheet" href="admin.css?v=flex1"><script defer src="homepage.js"></script><script defer src="admin.js?v=flex1"></script><link rel="stylesheet" href="recruitment.css"><script defer src="recruit-admin.js?v=complete1"></script><link rel="stylesheet" href="scanner.css"><script defer src="scanner.js?v=complete1"></script><script defer src="skill.js"></script><script defer src="giveaway.js"></script></head><body>
+<script defer src="rewards.js?v=flex1"></script><link rel="stylesheet" href="admin.css?v=flex1"><script defer src="homepage.js"></script><script defer src="admin.js?v=flex1"></script><link rel="stylesheet" href="recruitment.css"><script defer src="recruit-admin.js?v=complete1"></script><link rel="stylesheet" href="scanner.css"><script defer src="scanner.js?v=complete1"></script><script defer src="skill.js"></script><script defer src="giveaway.js"></script><script defer src="register.js"></script></head><body>
 <header><div class="bar"><a class="brand" href="index.html"><span class="clan-emblem" aria-hidden="true"><img src="crest.png" alt=""></span>Northern Warriors</a><div class="jump"><a target="_blank" rel="noopener" href="dragon-raffle.html">Dragon Wheel</a><a target="_blank" rel="noopener" href="prize-wheel.html">← Prize Wheel</a></div></div></header>
 <main><div class="label">Leadership only</div><h1>Clan Admin</h1>
 <div id="access" class="panel narrow"><h2>Leadership sign in</h2><p>Use your Northern Warriors raffle account.</p>
@@ -11,7 +11,7 @@
 <a href="reset.html">Forgot password?</a></div>
 <div class="panel manage" id="desk" hidden>
 <div class="row"><small id="user"></small><button id="logout">Sign out</button></div>
-<div id="tabs"><button data-id="overview">Overview</button><button data-id="editor">Homepage</button><button data-id="draws">Dragon Wheel</button><button data-id="prizes">Prize Wheel</button><button data-id="ledger">Prize codes</button><button data-id="recruit">Recruitment</button><button data-id="skills">Skill of the Week</button><button data-id="bingo">$50 Giveaway</button><button data-id="wins">Hall of Fame</button></div>
+<div id="tabs"><button data-id="overview">Overview</button><button data-id="editor">Homepage</button><button data-id="draws">Dragon Wheel</button><button data-id="prizes">Prize Wheel</button><button data-id="ledger">Prize codes</button><button data-id="recruit">Recruitment</button><button data-id="skills">Skill of the Week</button><button data-id="bingo">$50 Giveaway</button><button data-id="linksPane">Registration</button><button data-id="wins">Hall of Fame</button></div>
 <div id="statusSlot"></div>
 <div class="pane" id="recruit" hidden><div class="row"><h2>Recruitment</h2><a href="recruitment.html" target="_blank" rel="noopener">View leaderboard ↗</a></div>
 <p>Confirm the recruiter’s name using the clan broadcast or your records. Saving a correction moves the credit to the new recruiter.</p>
@@ -33,6 +33,13 @@
 <label>Players · up to 75<textarea id="bNames" rows="9" maxlength="2000" style="width:100%" disabled></textarea></label>
 <div class="row"><button id="bSave" disabled>Publish entries</button><button id="bDraw" disabled>Draw $50 winner</button><button id="bNext" hidden>New round</button></div>
 </div></div>
+<div class="pane" id="linksPane" hidden><div class="panel"><div class="row"><h2>Member registration</h2><a href="register.html">Member page ↗</a></div>
+<p>Check that the same code arrived by private message in RuneScape and Discord. Use the actual sender name in game. Copy the Discord sender’s user ID directly from their profile with Developer Mode enabled. Never use an ID supplied in a message.</p>
+<form id="linkForm">
+<label>RuneScape sender<input id="senderRS" maxlength="12" required></label>
+<label>Discord sender ID<input id="senderID" inputmode="numeric" pattern="[0-9]{17,20}" required></label>
+<label>Matching code<input id="senderCode" maxlength="16" autocomplete="off" required></label>
+<button>Verify and link</button></form><h2>Linked accounts</h2><div id="linkList"></div></div></div>
 <div class="pane" id="overview">
 <div class="row"><h2>Clan overview</h2><button id="sync">Refresh all</button></div>
 <p id="updated"></p><div id="metrics"></div>

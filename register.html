@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://bokrrjnfwifpqvftllrk.supabase.co; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Register your character | Northern Warriors</title>
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=solid3"><link rel="stylesheet" href="crest.css"><link rel="stylesheet" href="rewards.css?v=flex1">
+<link rel="stylesheet" href="activity.css?v=logs1"><script defer src="register.js"></script><style>
+.report{max-width:640px}.report .panel{padding:clamp(20px,4vw,38px);background:linear-gradient(145deg,#152942fa,#07101bfa)}
+.report h2{margin:0 0 12px}.report p,.report li{line-height:1.6}.report ol{padding-left:20px}.report li{margin:10px 0}.report input{margin:10px 0 18px}.report button{width:100%;cursor:pointer}.report output{display:block;text-align:center;padding:17px;background:#050d17;border:1px dashed #c99044;font:bold clamp(20px,4vw,31px) monospace;letter-spacing:2px;color:#ffe2a2}.report small{color:#86d7d3}.report #error{color:#ffbb9e}.report .fine{margin:14px 0}</style></head><body>
+<header><div class="bar"><a class="brand" href="index.html"><span class="clan-emblem" aria-hidden="true"><img src="crest.png" alt=""></span>Northern Warriors</a><div class="jump"><a href="activity.html">Clan Activity</a><a href="admin.html">Leadership</a></div></div></header>
+
+<main><div class="label">Northern Warriors · Start here</div><h1>Register your character</h1>
+<div class="report"><div class="panel">
+<form id="beginLink"><h2>Find your clan name</h2><p>Link your character to your Northern Warriors Discord profile. Once verified and synced, your server nickname and rank will match the clan roster. Your Discord username stays the same.</p>
+<label>RuneScape display name<input id="character" maxlength="12" placeholder="e.g. Owen" required autocomplete="off"></label>
+<button class="btn gold">Get my private code</button></form><div id="error" role="alert"></div>
+<div id="proofPanel" hidden><small>Roster match</small><h2 id="matched"></h2>
+<output id="privateCode"></output><p id="expires"></p>
+<ol><li>From this character, send the code in a RuneScape private message to a Northern Warriors leader.</li><li>DM the same leader on Discord with the same code from the account you want linked.</li><li>Leadership checks both senders and approves your registration. Your clan rank is a display role only.</li></ol>
+<a href="register.html">Start over</a></div>
+<p class="fine">Keep the code private. Only use a code you generated yourself. We’ll never ask for a password. Contact leadership to unlink or change a character.</p>
+</div></div></main><footer><a href="index.html">Clan home</a> · <a href="https://discord.gg/NorthernWarriors">Northern Warriors Discord</a></footer><script src="snowfall.js"></script></body></html>
