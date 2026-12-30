@@ -16,7 +16,7 @@ function show(id){
 }
 for(const b of $('tabs').children)b.onclick=()=>{if(!busy)show(b.dataset.id)};
 function resetPanel(){
- dirtyOdds=false;published=null;$('prizeFields').replaceChildren();$('sum').textContent='';
+ regularOdds.reset();mysteryOdds.reset();
  clearTimeout(expiry);expiry=null;site=base=null;started='';dirtyHome=dirtyDraw=false;
  for(const id of ['results','metrics','versions','queue','user','total','updated','reason'])$(id).replaceChildren();
  $('settings').reset();$('publish').reset();$('find').value='';$('filter').selectedIndex=0;
@@ -72,9 +72,9 @@ function drawState(){
  $('live').disabled=!!reason;
 }
 async function loadPanel(){
- const [config,data,odds]=await Promise.all([wheelAction('read'),rpc('nw_site_manage'),rpc('nw_prizes')]);
+ const [config,data,odds,mystery]=await Promise.all([wheelAction('read'),rpc('nw_site_manage'),rpc('nw_prizes'),rpc('nw_mystery_odds')]);
  if(!token)throw Error('Sign in again.');
- populateOdds(odds);readSite(data);setBase(config);metrics();show('overview');
+ regularOdds.load(odds);mysteryOdds.load(mystery);readSite(data);setBase(config);metrics();show('overview');
  $('updated').textContent='Last refresh · '+new Date().toLocaleTimeString();
  $('user').textContent=$('email').value;
  if(!expiry)expiry=setTimeout(()=>{lock();say('Session ended. Sign in again.')},55*60000);
@@ -104,7 +104,7 @@ handle('live','click',async()=>{
  catch{if(token)say('Could not confirm the draw. Refresh and check the Hall of Fame before retrying.')}
 });
 handle('sync','click',async()=>{
- if((dirtyDraw||dirtyHome||dirtyOdds)&&!confirm('Discard unsaved edits and refresh?'))return;
+ if((dirtyDraw||dirtyHome||regularOdds.dirty||mysteryOdds.dirty)&&!confirm('Discard unsaved edits and refresh?'))return;
  await refresh();await loadPanel();started='';say('Records refreshed.');
 });
 $('backup').onclick=()=>{
@@ -113,30 +113,32 @@ $('backup').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([JSON.stringify({exported:new Date(),settings:base,...site,codes:rows},null,2)],{type:'application/json'}));
  a.download='Northern-Warriors-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 };
-window.addEventListener('beforeunload',e=>{if(dirtyDraw||dirtyHome||dirtyOdds){e.preventDefault();e.returnValue=true}});
+window.addEventListener('beforeunload',e=>{if(dirtyDraw||dirtyHome||regularOdds.dirty||mysteryOdds.dirty){e.preventDefault();e.returnValue=true}});
 
+function oddsEditor(prefix,title,readRpc,saveRpc){
+const field=id=>$(prefix+id);
 let published=null,dirtyOdds=false;
 function populateOdds(cfg){
  published=cfg;
- $('prizeFields').replaceChildren();
+ field('prizeFields').replaceChildren();
  cfg.items.forEach(([label,percent])=>appendPrize(label,percent));
  numberRows();
 }
 function appendPrize(label,percent){
- const row=add($('prizeFields'),'div','');row.className='oddsRow';
+ const row=add(field('prizeFields'),'div','');row.className='oddsRow';
  add(row,'span','');
  const name=add(row,'input',''),chance=add(row,'input','');
  name.value=label;name.required=true;name.maxLength=36;name.placeholder='Prize and quantity';
  chance.type='number';chance.min=0;chance.max=100;chance.step='0.01';chance.required=true;chance.value=percent;
  const remove=add(row,'button','Remove');remove.type='button';
  remove.onclick=()=>{
-  if(busy||$('prizeFields').childElementCount<=1)return;
+  if(busy||field('prizeFields').childElementCount<=1)return;
   row.remove();numberRows();
  };
  return name;
 }
 function numberRows(){
- const fields=$('prizeFields');
+ const fields=field('prizeFields');
  Array.from(fields.children).forEach((row,i)=>{
   const [number,name,chance,remove]=row.children;
   number.textContent=i+1;
@@ -147,34 +149,43 @@ function numberRows(){
  });
  say('');checkOdds();
 }
-$('addPrize').onclick=()=>{
+field('addPrize').onclick=()=>{
  if(busy)return;
  const name=appendPrize('',0);numberRows();name.focus();
 };
 function checkOdds(){
- const draft=Array.from($('prizeFields').children,row=>[row.children[1].value.trim(),row.children[2].valueAsNumber]);
+ const draft=Array.from(field('prizeFields').children,row=>[row.children[1].value.trim(),row.children[2].valueAsNumber]);
  const total=draft.reduce((sum,p)=>sum+Math.round(p[1]*100),0);
  const unique=new Set(draft.map(p=>p[0].toLowerCase())).size===draft.length;
- const valid=draft.length>0&&draft.every(p=>p[0])&&$('prizeForm').checkValidity();
+ const valid=draft.length>0&&draft.every(p=>p[0])&&field('prizeForm').checkValidity();
  dirtyOdds=JSON.stringify(draft)!==JSON.stringify(published?.items);
- $('sum').textContent=!valid?'Check all names and percentages.':!unique?'Use a different name for each prize.':'Total '+total/100+'%'+(total===10000?' · Balanced':total<10000?' · Add '+(10000-total)/100+'%':' · Remove '+(total-10000)/100+'%');
- $('saveOdds').disabled=!valid||!unique||total!==10000||!dirtyOdds;
+ field('sum').textContent=!valid?'Check all names and percentages.':!unique?'Use a different name for each prize.':'Total '+total/100+'%'+(total===10000?' · Balanced':total<10000?' · Add '+(10000-total)/100+'%':' · Remove '+(total-10000)/100+'%');
+ field('saveOdds').disabled=!valid||!unique||total!==10000||!dirtyOdds;
  return draft;
 }
-$('prizeForm').oninput=()=>{say('');checkOdds()};
-handle('reloadOdds','click',async()=>{
+field('prizeForm').oninput=()=>{say('');checkOdds()};
+handle(prefix+'reloadOdds','click',async()=>{
  if(dirtyOdds&&!confirm('Discard your edits and reload the published list?'))return;
- const cfg=await rpc('nw_prizes');if(token)populateOdds(cfg);
+ const cfg=await rpc(readRpc);if(token)populateOdds(cfg);
 });
-$('prizeForm').onsubmit=async e=>{
+field('prizeForm').onsubmit=async e=>{
  e.preventDefault();
  if(busy||!token)return;
  const draft=checkOdds();
- if($('saveOdds').disabled||!confirm('Publish these prizes for every unused code?\n\n'+draft.map(([label,n])=>label+' — '+n+'%').join('\n')))return;
- busy=true;$('prizeForm').inert=true;
+ if(field('saveOdds').disabled||!confirm('Publish these prizes for every unused '+title+' code?\n\n'+draft.map(([label,n])=>label+' — '+n+'%').join('\n')))return;
+ busy=true;field('prizeForm').inert=true;
  try{
-  const cfg=await rpc('nw_save_prizes',{expected:published.version,draft});
-  if(token){populateOdds(cfg);say('Prize Wheel updated. The new chances are live.')}
+  const cfg=await rpc(saveRpc,{expected:published.version,draft});
+  if(token){populateOdds(cfg);say(title+' updated. The new chances are live.')}
  }catch(err){say(err.name==='Error'?err.message:'Unable to confirm the update. Reload published odds to check.')}
- finally{busy=false;$('prizeForm').inert=false}
+ finally{busy=false;field('prizeForm').inert=false}
 };
+
+return {
+ load:populateOdds,
+ get dirty(){return dirtyOdds},
+ reset(){dirtyOdds=false;published=null;field('prizeFields').replaceChildren();field('sum').textContent=''}
+};
+}
+const regularOdds=oddsEditor('','Prize Wheel','nw_prizes','nw_save_prizes');
+const mysteryOdds=oddsEditor('mw-','Mystery Wheel','nw_mystery_odds','nw_mystery_odds');
